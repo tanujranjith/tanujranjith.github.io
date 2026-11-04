@@ -244,8 +244,7 @@ if (projectGrid && projectDetailShell) {
       accent: '#c8a857',
       cover: './assets/images/Sutra_today.png',
       links: [
-        makeLink('Live demo', 'https://tanujranjith.github.io/Sutra/HomePage.html'),
-        makeLink('GitHub', 'https://github.com/tanujranjith/Sutra', 'logo-github')
+        makeLink('Live demo', 'https://tanujranjith.github.io/Sutra/HomePage.html')
       ],
       gallery: [
         makeImg('Today Dashboard', './assets/images/Sutra_today.png', 'Daily overview of tasks, classes, and focus for the day.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
