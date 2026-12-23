@@ -16,9 +16,10 @@
   <meta name="twitter:title" content="Tanuj Ranjith | Student Engineer — Robotics, AI/ML &amp; Software">
   <meta name="twitter:description" content="High school student focused on engineering, building robotics, AI/ML, computer vision, and software. Founder of VetsITGuide. VEX Robotics competitor. Open-source contributor at the University of Michigan Neurobionics Lab.">
   <link rel="shortcut icon" href="./assets/images/avatar.ico" type="image/png">
+  <link rel="preload" as="image" href="./assets/images/park-backdrop.webp" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@200..900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
@@ -27,38 +28,23 @@
        BACKGROUND SHADER (retired in favour of paper texture)
   ═══════════════════════════════════════════════════ -->
   <canvas id="bg-shader" aria-hidden="true"></canvas>
-  <svg class="grid-pulse-path" aria-hidden="true" focusable="false">
-        <polyline></polyline>
-        <polyline></polyline>
-        <polyline></polyline>
-        <polyline></polyline>
-      </svg>
-
-  <!-- Faint architectural vertical gridlines (editorial structure) -->
-
 
   <!-- ═══════════════════════════════════════════════════
        NAVIGATION
   ═══════════════════════════════════════════════════ -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-nav" role="banner">
     <div class="nav-inner">
       <a href="#home" class="nav-logo" aria-label="Tanuj Ranjith — home">TR.</a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work"       class="nav-link">Projects</a>
         <a href="#about"      class="nav-link">About</a>
         <a href="#robotics"   class="nav-link">Robotics</a>
-        <a href="#work"       class="nav-link">Projects</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#resume"     class="nav-link">Résumé</a>
-        <a href="#research"   class="nav-link">Research/Patent</a>
-        <a href="https://www.linkedin.com/in/tanuj-ranjith/" class="nav-link nav-link--ext"
-           target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">LinkedIn&nbsp;↗</a>
-        <a href="https://github.com/tanujranjith" class="nav-link nav-link--ext"
-           target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GitHub&nbsp;↗</a>
-		<a href="https://scholar.google.com/citations?user=E5wi10gAAAAJ&hl=en" class="nav-link nav-link--ext"
-           target="_blank" rel="noopener noreferrer" aria-label="GoogleScholar">GoogleScholar&nbsp;↗</a>
-		<a href="https://huggingface.co/Tanuj124" class="nav-link nav-link--ext"
-           target="_blank" rel="noopener noreferrer" aria-label="HuggingFace">HuggingFace&nbsp;↗</a>
+        <a href="#research"   class="nav-link">Research</a>
+        <a href="#contact" class="nav-link nav-contact">Contact</a>
       </nav>
 
       <button class="nav-theme-btn" id="nav-theme-toggle" aria-label="Toggle light/dark theme">
@@ -71,18 +57,14 @@
       </button>
     </div>
 
-    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" role="navigation" aria-label="Mobile navigation">
+      <a href="#work"       class="mobile-link" data-mobile-nav-link>Projects</a>
       <a href="#about"      class="mobile-link" data-mobile-nav-link>About</a>
       <a href="#robotics"   class="mobile-link" data-mobile-nav-link>Robotics</a>
-      <a href="#work"       class="mobile-link" data-mobile-nav-link>Projects</a>
       <a href="#experience" class="mobile-link" data-mobile-nav-link>Experience</a>
       <a href="#resume"     class="mobile-link" data-mobile-nav-link>Résumé</a>
       <a href="#research"   class="mobile-link" data-mobile-nav-link>Research &amp; Technical Work</a>
       <a href="#contact"    class="mobile-link" data-mobile-nav-link>Contact</a>
-      <a href="https://www.linkedin.com/in/tanuj-ranjith/" class="mobile-link"
-         target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="https://github.com/tanujranjith" class="mobile-link"
-         target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
@@ -90,257 +72,31 @@
   <!-- ═══════════════════════════════════════════════════
        HERO
   ═══════════════════════════════════════════════════ -->
+  <main id="main-content" tabindex="-1">
   <section class="hero" id="home" aria-labelledby="hero-headline">
 
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-glow hero-glow--1"></div>
-      <div class="hero-glow hero-glow--2"></div>
-      <div class="hero-glow hero-glow--3"></div>
-    </div>
-
     <div class="hero-inner">
-
       <div class="hero-copy">
-        <p class="hero-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Student Engineer &middot; Robotics, AI/ML &amp; Computer Vision
-        </p>
-
-        <h1 class="hero-headline" id="hero-headline">
-          Building robotics,<br>
-          software, and tools<br>
-          that <em>solve real problems.</em>
-        </h1>
-
-        <p class="hero-sub">
-          I'm a high school student building across robotics, AI/ML, computer vision, and software.
-          My work spans a patent-pending robotic control system, VetsITGuide, VEX Robotics, and open-source neurobionics.
-        </p>
+        <div class="hero-intro">
+          <h1 class="hero-headline" id="hero-headline">Tanuj Ranjith</h1>
+          <p class="hero-sub">
+            I'm a high school student building robotics controls, computer vision systems, and software.
+          </p>
+        </div>
 
         <div class="hero-actions">
-          <a href="#work"    class="btn btn--primary">Explore my work</a>
-          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+          <a href="#work"    class="btn btn--primary">View projects</a>
+          <a href="#research" class="btn btn--ghost">View research</a>
         </div>
-        <div class="hero-proof" aria-label="Selected credentials">
-          <div class="hero-proof-item">
-            <span class="hero-proof-value">U.S. Patent Pending</span>
-            <span class="hero-proof-label">Robotic control</span>
-          </div>
-          <div class="hero-proof-item">
-            <span class="hero-proof-value">Open-Source Leg</span>
-            <span class="hero-proof-label">UMich contributor</span>
-          </div>
-          <div class="hero-proof-item">
-            <span class="hero-proof-value">VetsITGuide</span>
-            <span class="hero-proof-label">Founder</span>
-          </div>
+        <div class="hero-featured">
+          <a href="#cable-slack-controller"><span>Patent pending</span>Robotic cable-slack controller</a>
+          <a href="#robotics"><span>Competition robotics</span>VEX builds and engineering gallery</a>
         </div>
       </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-headshot-card">
-          <img src="./assets/images/ProfilePic_BG4.png"
-               alt="Tanuj Ranjith" class="hero-headshot" width="320" height="380">
-        </div>
-
+      <div class="hero-headshot-card">
+        <img src="./assets/images/profile-portrait.webp" fetchpriority="high"
+             alt="Tanuj Ranjith" class="hero-headshot" width="840" height="1025">
       </div>
-    </div>
-
-    <a href="#work" class="hero-scroll" aria-label="Scroll to projects">
-      <span class="scroll-line" aria-hidden="true"></span>
-    </a>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       ROLES + HIGHLIGHTS — COMBINED 2-ROW TABLE
-  ═══════════════════════════════════════════════════ -->
-  <section class="combined-section" aria-label="Areas of focus and highlights">
-    <div class="section-inner">
-      <div class="combined-table">
-
-        <!-- Row 1: Role cards -->
-        <div class="combined-row roles-row">
-          <div class="role-card">
-            <div class="role-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
-              </svg>
-            </div>
-            <h3 class="role-name">Research &amp; Open Source</h3>
-            <p class="role-desc">Open-Source Leg contributor with the University of Michigan Neurobionics Lab, plus independent research and technical writing.</p>
-          </div>
-          <div class="role-card">
-            <div class="role-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>
-              </svg>
-            </div>
-            <h3 class="role-name">Robotics &amp; ECE</h3>
-            <p class="role-desc">VEX Robotics, autonomous routines, pneumatics, sensors, drivetrain engineering</p>
-          </div>
-          <div class="role-card">
-            <div class="role-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <rect x="3" y="3" width="8" height="8" rx="1.5"/>
-                <rect x="13" y="3" width="8" height="8" rx="1.5"/>
-                <rect x="3" y="13" width="8" height="8" rx="1.5"/>
-                <rect x="13" y="13" width="8" height="8" rx="1.5" stroke-dasharray="3 2"/>
-              </svg>
-            </div>
-            <h3 class="role-name">AI/ML &amp; Computer Vision</h3>
-            <p class="role-desc">PyTorch, TensorFlow, YOLO, sensor fusion, object detection, autonomous perception</p>
-          </div>
-          <div class="role-card">
-            <div class="role-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                <path d="M2 17l10 5 10-5"/>
-                <path d="M2 12l10 5 10-5"/>
-              </svg>
-            </div>
-            <h3 class="role-name">Student Founder</h3>
-            <p class="role-desc">VetsITGuide — free AI platform for veteran career transitions, VA Innovation Repository</p>
-          </div>
-          <div class="role-card">
-            <div class="role-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-                <polyline points="16 18 22 12 16 6"/>
-                <polyline points="8 6 2 12 8 18"/>
-              </svg>
-            </div>
-            <h3 class="role-name">Software &amp; Web</h3>
-            <p class="role-desc">Python, Django, JavaScript, full-stack, browser-based tools and productivity systems</p>
-          </div>
-        </div>
-
-        <!-- Row 2: Highlight cards -->
-        <div class="combined-row highlights-row">
-          <div class="highlight-card">
-            <div class="highlight-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 2v4M12 18v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M2 12h4M18 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-              </svg>
-            </div>
-            <p class="highlight-label">VEX Robotics</p>
-            <h3 class="highlight-stat">5+ Seasons</h3>
-            <p class="highlight-detail">Teams 90H &amp; 91C · PA States · VEX Worlds (Dallas)</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
-                <line x1="4" y1="22" x2="4" y2="15"/>
-              </svg>
-            </div>
-            <p class="highlight-label">VetsITGuide</p>
-            <h3 class="highlight-stat">Founder</h3>
-            <p class="highlight-detail">Django · Gemini API · VA Innovation Repository</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                <polyline points="2 17 12 22 22 17"/>
-                <polyline points="2 12 12 17 22 12"/>
-              </svg>
-            </div>
-            <p class="highlight-label">Open-Source Leg</p>
-            <h3 class="highlight-stat">Contributor</h3>
-            <p class="highlight-detail">University of Michigan Neurobionics Lab · documentation, tests, and fixes</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="3" y="3" width="7" height="7"/>
-                <rect x="14" y="3" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/>
-                <rect x="3" y="14" width="7" height="7"/>
-              </svg>
-            </div>
-            <p class="highlight-label">AI / ML &amp; CV</p>
-            <h3 class="highlight-stat">YOLO Projects</h3>
-            <p class="highlight-detail">Computer vision, aerial imagery, object detection, and simulation work</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════
-       ABOUT
-  ═══════════════════════════════════════════════════ -->
-  <section class="about-section" id="about" aria-labelledby="about-title">
-    <div class="section-inner about-inner">
-
-      <div class="about-copy">
-        <p class="section-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          About me
-        </p>
-        <h2 class="section-title" id="about-title">
-          Engineer,<br>
-          builder,<br>
-          <em>contributor.</em>
-        </h2>
-        <div class="about-text">
-          <p>
-            I'm Tanuj Ranjith, a high school student building across robotics, AI/ML, software engineering, and assistive technology. I like projects where code has to work outside a clean demo, whether that means tuning a VEX robot before a match, building a full-stack platform for veterans, or experimenting with perception systems for autonomous vehicles.
-          </p>
-          <p>
-            Most of my work sits between hardware, software, and practical use. I've worked with Python, Django, JavaScript, machine learning tools, robotics systems, and browser-based apps. I'm especially interested in robotics, embedded systems, autonomy, neurobionics, defense technology, AI-assisted education, and tools that make technical pathways easier to access.
-          </p>
-        </div>
-        <div class="about-social">
-          <a href="https://www.linkedin.com/in/tanuj-ranjith/"
-             class="social-pill" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/tanujranjith"
-             class="social-pill" target="_blank" rel="noopener noreferrer">@tanujranjith ↗</a>
-          <a href="mailto:tanujranjith@gmail.com" class="social-pill">Email ↗</a>
-        </div>
-      </div>
-
-      <div class="about-sidebar">
-        <div class="detail-block">
-          <h3 class="block-label">Skills</h3>
-          <ul class="skill-chips" aria-label="Technical skills">
-            <li>Python</li><li>Java</li><li>JavaScript</li><li>Django</li>
-            <li>HTML &amp; CSS</li><li>Bootstrap</li>
-            <li>PyTorch</li><li>TensorFlow</li><li>Computer Vision</li>
-            <li>Jupyter Notebook</li><li>NumPy</li>
-            <li>VEX Robotics</li><li>Autonomous Programming</li>
-            <li>Sensor Integration</li><li>Pneumatics</li>
-            <li>AutoCAD</li><li>Autodesk Inventor</li><li>Revit</li>
-            <li>Google Cloud</li><li>Kubernetes</li><li>Git</li>
-          </ul>
-        </div>
-
-        <div class="detail-block">
-          <h3 class="block-label">Quick facts</h3>
-          <ul class="fact-list">
-            <li>
-              <span class="fact-key">School</span>
-              <span>B. Reed Henderson HS · West Chester, PA · Class of&nbsp;2027</span>
-            </li>
-            <li>
-              <span class="fact-key">VEX</span>
-              <span>5+ years · Teams 91C &amp; 90H · PA States · Worlds (Dallas)</span>
-            </li>
-            <li>
-              <span class="fact-key">Founder</span>
-              <span>VetsITGuide — VA Innovation Repository</span>
-            </li>
-            <li>
-              <span class="fact-key">Published</span>
-              <span>Curieux Academic Journal, Dec&nbsp;2025</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -352,19 +108,210 @@
     <div class="section-inner">
 
       <div class="section-header">
-        <p class="section-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Featured work
-        </p>
-        <h2 class="section-title" id="work-title">Selected projects.</h2>
-        <p class="section-desc">A few projects that show how I build: robotics, software, AI, simulations, and tools that are meant to be used.</p>
-        <a class="section-cta" href="https://github.com/tanujranjith"
-           target="_blank" rel="noopener noreferrer" aria-label="View more projects on GitHub">
-          View more on GitHub <span aria-hidden="true" class="cta-arrow">→</span>
-        </a>
+        <h2 class="section-title" id="work-title">Selected projects</h2>
       </div>
 
-      <ul class="project-card-grid" data-project-grid></ul>
+      <ul class="project-card-grid featured-projects" data-project-grid role="list"></ul>
+
+      <div class="more-projects" role="region" aria-labelledby="more-projects-title">
+        <h3 id="more-projects-title">More projects</h3>
+        <ul class="project-card-grid more-projects-grid" id="more-projects-grid" role="list" aria-labelledby="more-projects-title"></ul>
+      </div>
+
+      <div class="github-activity" id="github-activity" role="region" aria-labelledby="github-activity-title">
+        <div class="github-activity-header">
+          <div>
+            <h3 id="github-activity-title">GitHub activity</h3>
+            <p data-github-summary>See my contribution calendar on GitHub.</p>
+          </div>
+          <a class="section-cta" href="https://github.com/tanujranjith" target="_blank" rel="noopener noreferrer">
+            View profile <span class="cta-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div data-github-calendar hidden>
+          <p class="github-calendar-hint">Scroll for earlier weeks</p>
+          <div class="github-calendar-scroll">
+            <div class="github-calendar" role="group" aria-label="Daily contributions. Use the arrow keys to explore dates."></div>
+          </div>
+          <div class="github-calendar-footer">
+            <p data-github-day></p>
+            <div class="github-calendar-legend" aria-label="Contribution intensity, less to more">
+              <span>Less</span>
+              <span class="github-day" data-level="0" aria-hidden="true"></span>
+              <span class="github-day" data-level="1" aria-hidden="true"></span>
+              <span class="github-day" data-level="2" aria-hidden="true"></span>
+              <span class="github-day" data-level="3" aria-hidden="true"></span>
+              <span class="github-day" data-level="4" aria-hidden="true"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════════════ -->
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="section-inner about-inner">
+
+      <div class="about-copy">
+        <h2 class="section-title" id="about-title">About me</h2>
+        <div class="about-text">
+          <p>
+            I'm Tanuj, a high school student and the lead programmer for <a href="#vex-team-91c">VEX team 91C</a>. I write and tune the routines our robot runs on its own, and I drive it in matches. I also contribute bug fixes and tests to the University of Michigan's <a href="https://opensourceleg.org/" target="_blank" rel="noopener noreferrer">Open-Source Leg</a> project. I designed a <a href="#cable-slack-controller">patent-pending controller</a> that predicts when a robot's cables will go slack and adds tension before they do.
+          </p>
+          <p>
+            I started <a href="https://www.vetsitguide.com/" target="_blank" rel="noopener noreferrer">VetsITGuide</a> to help veterans explore careers in IT and cybersecurity. I'm also building <a href="https://tanujranjith.github.io/Sutra/HomePage.html" target="_blank" rel="noopener noreferrer">Sutra</a>, a workspace for busy people.
+          </p>
+        </div>
+        <div class="about-social">
+          <a href="https://www.linkedin.com/in/tanuj-ranjith/"
+             class="social-pill" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/tanujranjith"
+             class="social-pill" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="mailto:tanujranjith@gmail.com" class="social-pill">Email ↗</a>
+        </div>
+      </div>
+
+      <dl class="fact-list" aria-label="Quick facts">
+        <div>
+          <dt>School</dt>
+          <dd>B. Reed Henderson HS · West Chester, PA · Class of&nbsp;2027</dd>
+        </div>
+        <div>
+          <dt>Published</dt>
+          <dd><a href="https://www.curieuxreview.com/_files/ugd/60ed3c_facfd217d72a458a9fa8f8b82fac83ce.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read my paper in Curieux Academic Journal">Curieux Academic Journal ↗</a> · Dec&nbsp;2025</dd>
+        </div>
+      </dl>
+
+      <div class="skills-panel">
+        <h3 id="skills-title">Skills</h3>
+        <div class="skills-groups">
+          <div class="skill-group">
+            <h4 id="skills-group-1">Programming Languages</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-1">
+              <li>Python</li>
+              <li>C#</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>HTML &amp; CSS</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-2">AI &amp; Machine Learning</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-2">
+              <li>PyTorch</li>
+              <li>TensorFlow</li>
+              <li>scikit-learn</li>
+              <li>OpenCV</li>
+              <li>MediaPipe</li>
+              <li>NumPy</li>
+              <li>Pandas</li>
+              <li>XGBoost</li>
+              <li>Whisper</li>
+              <li>Computer Vision</li>
+              <li>Deep Learning</li>
+              <li>Multimodal AI</li>
+              <li>Neural Networks</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-3">Web &amp; Application Development</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-3">
+              <li>Django</li>
+              <li>Node.js</li>
+              <li>Vite</li>
+              <li>Bootstrap</li>
+              <li>.NET</li>
+              <li>WPF</li>
+              <li>WinUI 3</li>
+              <li>WebView2</li>
+              <li>Browser Extensions</li>
+              <li>Progressive Web Apps</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-4">Cloud, Databases &amp; DevOps</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-4">
+              <li>AWS</li>
+              <li>SageMaker</li>
+              <li>Google Cloud</li>
+              <li>Supabase</li>
+              <li>PostgreSQL</li>
+              <li>SQLite</li>
+              <li>IndexedDB</li>
+              <li>Vercel</li>
+              <li>Kubernetes</li>
+              <li>Git</li>
+              <li>GitHub Actions</li>
+              <li>CI/CD</li>
+              <li>Playwright</li>
+              <li>Vitest</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-5">Robotics &amp; Hardware</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-5">
+              <li>VEX Robotics</li>
+              <li>Autonomous Programming</li>
+              <li>Control Systems</li>
+              <li>Sensor Integration</li>
+              <li>Sensor Fusion Simulation</li>
+              <li>Pneumatics</li>
+              <li>Mechatronics</li>
+              <li>Microcontrollers</li>
+              <li>Bluetooth LE</li>
+              <li>Wearable Computing</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-6">Simulation &amp; Graphics</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-6">
+              <li>Three.js</li>
+              <li>Babylon.js</li>
+              <li>WebGPU</li>
+              <li>WebGL</li>
+              <li>PyBullet</li>
+              <li>Physics Simulation</li>
+              <li>Computational Modeling</li>
+              <li>Swarm Robotics Simulation</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-7">Architecture &amp; Emerging Technologies</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-7">
+              <li>Local-First Architecture</li>
+              <li>Client-Side Encryption</li>
+              <li>Web Crypto API</li>
+              <li>Agent Integration</li>
+              <li>MCP</li>
+              <li>Quantum Computing</li>
+              <li>Qiskit</li>
+              <li>Quantum Error Correction</li>
+              <li>Network Security</li>
+              <li>Human-Computer Interaction</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h4 id="skills-group-8">Engineering &amp; Design</h4>
+            <ul class="skill-chips" role="list" aria-labelledby="skills-group-8">
+              <li>AutoCAD</li>
+              <li>Autodesk Inventor</li>
+              <li>Revit</li>
+              <li>UI/UX Design</li>
+              <li>Rapid Prototyping</li>
+              <li>Product Development</li>
+              <li>LaTeX</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
     </div>
   </section>
@@ -377,38 +324,36 @@
     <div class="robotics-sticky-wrapper">
       <div class="robotics-sticky" role="region" aria-label="Engineering and competition photos">
         <div class="section-inner robotics-header">
-          <p class="section-eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Engineering &amp; Competition
-          </p>
           <h2 class="section-title" id="robotics-title">Builds, hardware &amp; <em>leadership.</em></h2>
           <p class="section-desc">
-            A mix of VEX Robotics, TSA, open-source work, hackathons, and engineering projects. I keep the gallery focused on the builds, people, and moments that shaped how I solve problems under real constraints.
+            A mix of VEX Robotics, TSA, open-source work, hackathons, and engineering projects.
           </p>
-          <p class="robotics-guide"><span class="robotics-guide-mark" aria-hidden="true">↔</span> Swipe or drag to explore the build log.</p>
+          <div class="gallery-arrows">
+            <button type="button" data-gallery-step="-1" aria-label="Previous photo" aria-controls="robotics-photos">←</button>
+            <button type="button" data-gallery-step="1" aria-label="Next photo" aria-controls="robotics-photos">→</button>
+          </div>
         </div>
-        <div class="robotics-track">
-          <img src="./assets/images/robotics1.jpeg"         alt="VRC 2022 Worlds"    loading="lazy">
-          <img src="./assets/images/Vex sugar rush.png"     alt="VEX Sugar Rush"     loading="lazy">
-          <img src="./assets/images/AI night.png"           alt="AI Night Panel"     loading="lazy">
-          <img src="./assets/images/WCU hackathon 2.JPG"    alt="WCU Hackathon"      loading="lazy">
-          <img src="./assets/images/robotics2.jpg"          alt="VRC 2023 States"    loading="lazy">
-          <img src="./assets/images/robotics3.jpg"          alt="VRC 2023 States"    loading="lazy">
-          <img src="./assets/images/OSL pic.jpg"            alt="Open-Source Leg"    loading="lazy">
-          <img src="./assets/images/robotics4.jpg"          alt="VRC 2023 States"    loading="lazy">
-          <img src="./assets/images/robotics5.jpeg"         alt="VRC 2023 States"    loading="lazy">
-          <img src="./assets/images/OSL lab pic.jpg"        alt="OSL Lab"            loading="lazy">
-          <img src="./assets/images/robotics7.jpg"          alt="VRC 2024 States"    loading="lazy">
-          <img src="./assets/images/robotics8.jpg"          alt="VRC 2024 States"    loading="lazy">
-          <img src="./assets/images/TSA arch design.jpg"    alt="TSA Design"         loading="lazy">
-          <img src="./assets/images/Vex_2024_1.png"         alt="VEX 2024"           loading="lazy">
-          <img src="./assets/images/Vex_2024_2.png"         alt="VEX 2024"           loading="lazy">
-          <img src="./assets/images/WCU hackathon.png"      alt="WCU Hackathon"      loading="lazy">
-          <img src="./assets/images/Vex_2024_3.png"         alt="VEX 2024"           loading="lazy">
-          <img src="./assets/images/Vex_2024_5.png"         alt="VEX 2024"           loading="lazy">
-          <img src="./assets/images/WCU hackathon 3.JPG"    alt="WCU Hackathon"      loading="lazy">
-          <img src="./assets/images/robotics20.jpeg"        alt="VEX Design Award"   loading="lazy">
-          <img src="./assets/images/OSL pic 2.png"          alt="Open-Source Leg"    loading="lazy">
+        <div class="robotics-track" id="robotics-photos" tabindex="0" aria-label="Robotics photos. Scroll or use the arrow keys to navigate.">
+          <img src="./assets/images/WCU hackathon 2.JPG"    alt="WCU Hackathon"      loading="lazy" width="4000" height="3000">
+          <img src="./assets/images/Vex sugar rush.png"     alt="VEX Sugar Rush"     loading="lazy" width="1086" height="1448">
+          <img src="./assets/images/AI night.png"           alt="AI Night Panel"     loading="lazy" width="1280" height="696">
+          <img src="./assets/images/robotics2.jpg"          alt="VRC 2023 States"    loading="lazy" width="3520" height="1980">
+          <img src="./assets/images/robotics3.jpg"          alt="VRC 2023 States"    loading="lazy" width="3520" height="1980">
+          <img src="./assets/images/OSL pic.jpg"            alt="Open-Source Leg"    loading="lazy" width="3024" height="4032">
+          <img src="./assets/images/robotics4.jpg"          alt="VRC 2023 States"    loading="lazy" width="3520" height="1980">
+          <img src="./assets/images/robotics5.jpeg"         alt="VRC 2023 States"    loading="lazy" width="2048" height="1536">
+          <img src="./assets/images/OSL lab pic.jpg"        alt="OSL Lab"            loading="lazy" width="4032" height="3024">
+          <img src="./assets/images/robotics7.jpg"          alt="VRC 2024 States"    loading="lazy" width="2048" height="1536">
+          <img src="./assets/images/robotics8.jpg"          alt="VRC 2024 States"    loading="lazy" width="4032" height="3024">
+          <img src="./assets/images/TSA arch design.jpg"    alt="TSA Design"         loading="lazy" width="2268" height="4032">
+          <img src="./assets/images/Vex_2024_1.png"         alt="VEX 2024"           loading="lazy" width="648" height="697">
+          <img src="./assets/images/Vex_2024_2.png"         alt="VEX 2024"           loading="lazy" width="780" height="589">
+          <img src="./assets/images/WCU hackathon.png"      alt="WCU Hackathon"      loading="lazy" width="1448" height="1086">
+          <img src="./assets/images/Vex_2024_3.png"         alt="VEX 2024"           loading="lazy" width="932" height="640">
+          <img src="./assets/images/Vex_2024_5.png"         alt="VEX 2024"           loading="lazy" width="963" height="723">
+          <img src="./assets/images/WCU hackathon 3.JPG"    alt="WCU Hackathon"      loading="lazy" width="1039" height="1513">
+          <img src="./assets/images/robotics20.jpeg"        alt="VEX Design Award"   loading="lazy" width="1536" height="2048">
+          <img src="./assets/images/OSL pic 2.png"          alt="Open-Source Leg"    loading="lazy" width="1024" height="1536">
         </div>
       </div>
     </div>
@@ -421,38 +366,27 @@
   <section class="experience-section" id="experience" aria-labelledby="exp-title">
     <div class="section-inner">
 
-      <div class="section-header">
-        <p class="section-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Experience &amp; Leadership
-        </p>
-        <h2 class="section-title" id="exp-title">Where I've worked<br>and <em>what I've built.</em></h2>
-      </div>
+      <h2 class="section-title" id="exp-title">Experience</h2>
 
       <div class="exp-grid">
 
         <div class="exp-col">
-          <div class="exp-col-header">
-            <div class="exp-col-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
-              </svg>
-            </div>
-            <h3 class="exp-col-title">Engineering &amp; Building</h3>
-            <span class="exp-col-divider" aria-hidden="true"></span>
-          </div>
-          <ol class="exp-list">
+          <h3 class="exp-col-title">Engineering &amp; Building</h3>
+          <ul class="exp-list" role="list">
 
             <li class="exp-item">
               <div class="exp-head">
                 <h4 class="exp-role">Founder &amp; President, VetsITGuide</h4>
                 <span class="exp-date">Aug 2024 &ndash; Present</span>
               </div>
-              <ul class="exp-bullets">
-                <li>Built a free AI-assisted platform that helps U.S. military veterans explore IT and cybersecurity careers through guided learning paths, certification guidance, role explanations, and job-search support.</li>
-                <li>Developed the platform with Python, Django, JavaScript, and the Google Gemini API.</li>
-                <li>Accepted into the U.S. Department of Veterans Affairs Innovation Repository.</li>
-              </ul>
+              <div class="exp-description">
+                <p>Built a free platform that guides U.S. military veterans into IT and cybersecurity careers.</p>
+                <ul class="exp-bullets">
+                  <li>Added AI-assisted learning paths, certification guidance, role explanations, and job-search support.</li>
+                  <li>Developed the platform with Python, Django, JavaScript, and the Google Gemini API.</li>
+                  <li>Accepted into the U.S. Department of Veterans Affairs Innovation Repository.</li>
+                </ul>
+              </div>
             </li>
 
             <li class="exp-item">
@@ -460,11 +394,13 @@
                 <h4 class="exp-role">Harvard Ventures-TECH Undergraduate Summer Program (HUVTSP), Vanguard Defense Track</h4>
                 <span class="exp-date">Jun &ndash; Jul 2025</span>
               </div>
-              <ul class="exp-bullets">
-                <li>Worked on the aerial and satellite imagery track, including image labeling, model training, and evaluation.</li>
-                <li>Trained a YOLO-based computer vision model that reached about 85% accuracy.</li>
-                <li>Documented dataset trade-offs, training decisions, and the labeling pipeline.</li>
-              </ul>
+              <div class="exp-description">
+                <p>Worked on the aerial and satellite imagery track, including image labeling, model training, and evaluation.</p>
+                <ul class="exp-bullets">
+                  <li>Trained a YOLO-based computer vision model that reached about 85% accuracy.</li>
+                  <li>Documented dataset trade-offs, training decisions, and the labeling pipeline.</li>
+                </ul>
+              </div>
             </li>
 
             <li class="exp-item">
@@ -472,13 +408,15 @@
                 <h4 class="exp-role">Open-Source Leg Contributor</h4>
                 <span class="exp-date">Oct 2025 &ndash; Present</span>
               </div>
-              <ul class="exp-bullets">
-                <li>Contributing to the University of Michigan Neurobionics Lab's Open-Source Leg project through documentation improvements, bug fixes, unit tests, and GitHub-based collaboration.</li>
-                <li>Visited the Neurobionics Lab in person and met with the research team.</li>
-              </ul>
+              <div class="exp-description">
+                <p>Contribute bug fixes, tests, and documentation to the University of Michigan’s Open-Source Leg project.</p>
+                <ul class="exp-bullets">
+                  <li>Visited the Neurobionics Lab in person and met with the research team.</li>
+                </ul>
+              </div>
             </li>
 
-            <li class="exp-item">
+            <li class="exp-item" id="vex-team-91c">
               <div class="exp-head">
                 <h4 class="exp-role">VEX Robotics 91C &mdash; Lead Programmer, Builder, Driver, Design</h4>
                 <span class="exp-date">Jun 2023 &ndash; Present</span>
@@ -498,33 +436,24 @@
               </ul>
             </li>
 
-          </ol>
+          </ul>
         </div>
 
         <div class="exp-col">
-          <div class="exp-col-header">
-            <div class="exp-col-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
-                <path d="M16 3.13a4 4 0 010 7.75"/>
-              </svg>
-            </div>
-            <h3 class="exp-col-title">Leadership &amp; Community</h3>
-            <span class="exp-col-divider" aria-hidden="true"></span>
-          </div>
-          <ol class="exp-list">
+          <h3 class="exp-col-title">Leadership &amp; Community</h3>
+          <ul class="exp-list" role="list">
 
             <li class="exp-item">
               <div class="exp-head">
                 <h4 class="exp-role">Vice President, AI Club</h4>
                 <span class="exp-date">Aug 2025 &ndash; Present</span>
               </div>
-              <ul class="exp-bullets">
-                <li>Help lead club activities, student projects, workshops, and technical discussions around AI.</li>
-                <li>Served as a student panelist at WCASD AI Night at Rustin High School, speaking about AI literacy and responsible use.</li>
-              </ul>
+              <div class="exp-description">
+                <p>Help lead club activities, student projects, workshops, and technical discussions around AI.</p>
+                <ul class="exp-bullets">
+                  <li>Served as a student panelist at WCASD AI Night at Rustin High School, speaking about AI literacy and responsible use.</li>
+                </ul>
+              </div>
             </li>
 
             <li class="exp-item">
@@ -575,22 +504,21 @@
               </ul>
             </li>
 
-          </ol>
+          </ul>
         </div>
 
       </div>
 
-      <!-- Education row -->
-      <div class="education-strip">
-        <h3 class="block-label">Education</h3>
+      <div class="education-grid">
+        <h3 class="exp-col-title">Education</h3>
         <div class="edu-item">
           <h4>B. Reed Henderson High School, West Chester, PA</h4>
-          <span>Aug 2023 &ndash; Aug 2027</span>
+          <span class="exp-date">Aug 2023 &ndash; Aug 2027</span>
           <p><strong>AP coursework:</strong> AP Computer Science Principles, AP Computer Science A, AP Physics 1, AP Physics C, AP Cybersecurity, AP Calculus AB, AP English Language and Composition, AP English Literature and Composition, and AP U.S. Government &amp; Politics. <strong>Advanced:</strong> Engineering Design and Architecture 1-4 (EDA).</p>
         </div>
         <div class="edu-item">
           <h4>Delaware County Community College, Dual Enrollment</h4>
-          <span>Dec 2026 &ndash; May 2027</span>
+          <span class="exp-date">Dec 2026 &ndash; May 2027</span>
           <p>College-level coursework alongside senior year, focused on AI and its real-world impact.</p>
           <p><strong>CS 268 &middot; AI Ethics and Social Responsibility</strong> (Winter 2026&ndash;27): how AI affects privacy, fairness, and accountability, and how to build responsible AI systems.</p>
           <p><strong>BUS 100 &middot; Introduction to Business</strong> (Winter 2026&ndash;27): economics, management, marketing, finance, and entrepreneurship.</p>
@@ -607,11 +535,7 @@
   <section class="resume-section" id="resume" aria-labelledby="resume-title">
     <div class="section-inner">
 
-      <p class="section-eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        Résumé
-      </p>
-      <h2 class="section-title" id="resume-title">The full picture.</h2>
+      <h2 class="section-title" id="resume-title">Résumé</h2>
       <p class="section-desc">A one-page version of my experience, projects, skills, leadership, and technical work.</p>
 
       <div class="resume-actions">
@@ -622,17 +546,10 @@
            target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
       </div>
 
-      <div class="resume-preview">
-        <object class="resume-doc" data="./assets/Resume.pdf#view=FitH&toolbar=0"
-                type="application/pdf" aria-label="Résumé preview">
-          <div class="resume-fallback">
-            <p class="resume-fallback-title">Résumé</p>
-            <p>Your browser can’t display the embedded PDF.</p>
-            <a class="btn btn--primary" href="./assets/Resume.pdf"
-               target="_blank" rel="noopener noreferrer">Open résumé ↗</a>
-          </div>
-        </object>
-      </div>
+      <details class="resume-disclosure">
+        <summary>Preview résumé</summary>
+        <div class="resume-preview" data-resume-src="./assets/Resume.pdf#view=FitH&amp;toolbar=0"></div>
+      </details>
 
     </div>
   </section>
@@ -644,17 +561,12 @@
   <section class="research-section" id="research" aria-labelledby="research-title">
     <div class="section-inner">
 
-      <p class="section-eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        Research &amp; Technical Work
-      </p>
       <h2 class="section-title" id="research-title">Research &amp; technical work.</h2>
       <p class="section-desc">Selected research, publications, and technical contributions.</p>
 
-      <ol class="research-list">
+      <ul class="research-list" role="list">
 
-        <li class="research-item research-item--patent">
-          <span class="research-num" aria-hidden="true">01</span>
+        <li class="research-item research-item--patent" id="cable-slack-controller">
           <div class="research-body">
             <h3 class="research-title-text">Predictive Cable Slack Compensator for Tendon-Driven Robotic Systems Using Combined Velocity and Thermal Elongation Estimation</h3>
             <p class="research-meta">U.S. Patent Pending &middot; Provisional Patent Application</p>
@@ -681,8 +593,8 @@
         </li>
 
         <li class="research-item">
-          <span class="research-num" aria-hidden="true">02</span>
           <div class="research-body">
+            <img class="research-image" src="./assets/images/osl-research.webp" alt="Tanuj standing beside a robotic leg at the University of Michigan" loading="lazy">
             <h3 class="research-title-text">Open-Source Leg Contributor</h3>
             <p class="research-meta">University of Michigan Neurobionics Lab &middot; Oct 2025 &ndash; Present</p>
             <p class="research-desc">Contributing to a modular robotic prosthesis platform built to make advanced lower-limb robotics research more accessible. My work includes documentation improvements, bug fixes, unit tests, and small contributions through GitHub-based collaboration.</p>
@@ -695,7 +607,6 @@
         </li>
 
         <li class="research-item">
-          <span class="research-num" aria-hidden="true">03</span>
           <div class="research-body">
             <h3 class="research-title-text">The Promise of Nanobots in Medicine: Biological Evidence and Applications</h3>
             <p class="research-meta">Curieux Academic Journal &middot; Dec 29, 2025 &middot; Co-authored with Sanjeev Tamilselvan</p>
@@ -708,7 +619,6 @@
         </li>
 
         <li class="research-item">
-          <span class="research-num" aria-hidden="true">04</span>
           <div class="research-body">
             <h3 class="research-title-text">Investigating Repetition-Code Quantum Error Correction via Open-Source Simulation</h3>
             <p class="research-meta">Independent Research &middot; Dec 2025</p>
@@ -716,7 +626,7 @@
           </div>
         </li>
 
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -724,77 +634,124 @@
   <!-- ═══════════════════════════════════════════════════
        ACHIEVEMENTS & CERTIFICATIONS
   ═══════════════════════════════════════════════════ -->
-  <section class="achievements-section" aria-labelledby="ach-title">
+  <section class="achievements-section" aria-labelledby="ach-title certifications">
     <div class="section-inner">
-
-      <p class="section-eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        Achievements &amp; Certifications
-      </p>
-      <h2 class="section-title" id="ach-title">Milestones.</h2>
 
       <div class="ach-grid">
 
         <div class="ach-col">
-          <h3 class="block-label">Milestones</h3>
-          <ul class="milestone-list">
+          <h2 class="section-title" id="ach-title">Milestones</h2>
+          <ul class="milestone-list achievement-card-grid" role="list">
             <li class="milestone-item">
-              <h4>Harvard Ventures-TECH Undergraduate Summer Program (HUVTSP)</h4>
+              <h3 class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/harvard.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Harvard Ventures-TECH Undergraduate Summer Program (HUVTSP)
+              </h3>
               <span>Jul 2025 &middot; Vanguard Defense Track &middot; YOLO model, ~85% accuracy</span>
             </li>
             <li class="milestone-item">
-              <h4>Technology Student Association</h4>
+              <h3 class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/milestones/tsa.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Technology Student Association
+              </h3>
               <span>Apr 2025 &middot; PA Regional Semifinals &amp; Finals &rarr; PA State Conference Semifinals, Seven Springs</span>
             </li>
             <li class="milestone-item">
-              <h4>VEX Robotics</h4>
+              <h3 class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/milestones/vex.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                VEX Robotics
+              </h3>
               <span>2021 &ndash; Present &middot; 5+ seasons, PA States, VEX Worlds (Dallas), Design Award</span>
             </li>
             <li class="milestone-item">
-              <h4>National Distinguished Student Leadership Award (NDSLA)</h4>
+              <h3 class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/milestones/volunteer-scholars.webp" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                National Distinguished Student Leadership Award (NDSLA)
+              </h3>
               <span>2026 &middot; Volunteer Scholars</span>
             </li>
             <li class="milestone-item">
-              <h4>American Citizenship Award (ACA)</h4>
+              <h3 class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/milestones/volunteer-scholars.webp" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                American Citizenship Award (ACA)
+              </h3>
               <span>2026 &middot; Volunteer Scholars</span>
             </li>
             <li class="milestone-item">
-              <h4>American Volunteer Service Award (AVSA)</h4>
+              <h3 class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/milestones/volunteer-scholars.webp" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                American Volunteer Service Award (AVSA)
+              </h3>
               <span>2026 &middot; Volunteer Scholars</span>
             </li>
           </ul>
         </div>
 
         <div class="ach-col">
-          <h3 class="block-label">Certifications</h3>
-          <ul class="cert-list">
+          <h2 class="section-title" id="certifications">Certifications</h2>
+          <ul class="cert-list achievement-card-grid" role="list">
             <li>
-              <span class="cert-org">Harvard</span>
-              <span>CS50 Python &middot; CS50 Web Programming</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/comptia-network-plus.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                CompTIA
+              </span>
+              <span class="cert-credential">Network+ CE Certification <span class="cert-date">Nov 2026</span></span>
             </li>
             <li>
-              <span class="cert-org">Stanford</span>
-              <span>Intro to Machine Learning</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/harvard.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Harvard
+              </span>
+              <span class="cert-credential">CS50 Python &middot; CS50 Web Programming</span>
             </li>
             <li>
-              <span class="cert-org">Microsoft</span>
-              <span>PyTorch series &mdash; Intro, Computer Vision, NLP, Audio Classification &middot; Aug 2024</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/stanford.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Stanford
+              </span>
+              <span class="cert-credential">Intro to Machine Learning</span>
             </li>
             <li>
-              <span class="cert-org">Google Cloud</span>
-              <span>Generative AI &middot; LLM &middot; Vertex AI &middot; AI/ML Intro &middot; Kubernetes</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/microsoft.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Microsoft
+              </span>
+              <span class="cert-credential">PyTorch series <span class="cert-date">Aug 2024</span><span class="cert-topics">Intro, Computer Vision, NLP, Audio Classification</span></span>
             </li>
             <li>
-              <span class="cert-org">Duke</span>
-              <span>Data Science with NumPy &middot; Advances in AI Workshop, Jul 2025</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/google-cloud.svg" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Google Cloud
+              </span>
+              <span class="cert-credential">Google Cloud coursework <span class="cert-topics">Generative AI &middot; LLM &middot; Vertex AI &middot; AI/ML Intro &middot; Kubernetes &middot; Applying AI Principles with Google Cloud</span></span>
             </li>
             <li>
-              <span class="cert-org">Univ. of Leeds</span>
-              <span>MEDTECH: AI and Medical Robots, Sep 2024</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/aws-sagemaker.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                AWS SageMaker Training
+              </span>
+              <span class="cert-credential">Machine learning course completion <span class="cert-topics">Model training, evaluation, and deployment</span></span>
             </li>
             <li>
-              <span class="cert-org">Univ. of Michigan</span>
-              <span>Joy of Coding with Python</span>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/duke.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Duke
+              </span>
+              <span class="cert-credential">Data Science with NumPy <span class="cert-topics">Advances in AI Workshop &middot; Jul 2025</span></span>
+            </li>
+            <li>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/leeds.svg" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Univ. of Leeds
+              </span>
+              <span class="cert-credential">MEDTECH: AI and Medical Robots <span class="cert-date">Sep 2024</span></span>
+            </li>
+            <li>
+              <span class="achievement-card-title">
+                <img class="achievement-logo" src="./assets/images/certifications/michigan.png" alt="" width="34" height="34" loading="lazy" data-no-zoom>
+                Univ. of Michigan
+              </span>
+              <span class="cert-credential">Joy of Coding with Python <span class="cert-date">Summer 2026</span><span class="cert-topics">Intro to AI Embeddings &middot; Intro to Data Visualization and Correlation Screening</span></span>
             </li>
           </ul>
         </div>
@@ -807,6 +764,8 @@
   <!-- ═══════════════════════════════════════════════════
        CONTACT / FOOTER
   ═══════════════════════════════════════════════════ -->
+  </main>
+
   <footer class="site-footer" id="contact" aria-labelledby="footer-headline">
     <canvas id="beams-canvas" aria-hidden="true"></canvas>
     <div class="footer-inner">
@@ -830,6 +789,8 @@
           <span class="footer-col-label">Links</span>
           <a href="https://github.com/tanujranjith" target="_blank" rel="noopener noreferrer">GitHub @tanujranjith</a>
           <a href="https://www.linkedin.com/in/tanuj-ranjith/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=E5wi10gAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://huggingface.co/Tanuj124" target="_blank" rel="noopener noreferrer">Hugging Face</a>
           <a href="https://www.vetsitguide.com/" target="_blank" rel="noopener noreferrer">VetsITGuide</a>
           <a href="mailto:tanujranjith@gmail.com">tanujranjith@gmail.com</a>
         </div>
@@ -856,27 +817,28 @@
   <!-- ═══════════════════════════════════════════════════
        PROJECT DETAIL OVERLAY  (structure kept for JS)
   ═══════════════════════════════════════════════════ -->
-  <div class="project-detail-shell" data-project-detail-shell aria-hidden="true">
+  <dialog class="project-detail-shell" data-project-detail-shell aria-labelledby="project-detail-title">
     <div class="project-detail-backdrop" data-project-detail-backdrop></div>
-    <section class="project-detail-panel" role="dialog" aria-modal="true"
-             aria-labelledby="project-detail-title">
+    <div class="project-detail-panel">
       <button class="project-detail-close" type="button"
-              data-project-detail-close aria-label="Close project details">
-        <ion-icon name="close-outline"></ion-icon>
+              data-project-detail-close aria-label="Close project details" autofocus>
+        <span aria-hidden="true">×</span>
       </button>
       <div class="project-detail-header">
         <p class="project-detail-eyebrow" data-project-detail-eyebrow></p>
         <h3 id="project-detail-title" class="project-detail-title" data-project-detail-title></h3>
         <p class="project-detail-summary" data-project-detail-summary></p>
       </div>
+      <dl class="project-case-study" data-project-case-study></dl>
       <div class="project-detail-links" data-project-detail-links></div>
       <div class="project-detail-gallery" data-project-detail-gallery></div>
-    </section>
-  </div>
+    </div>
+  </dialog>
 
 
   <!-- Scripts -->
   <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/github-activity.js" defer></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 

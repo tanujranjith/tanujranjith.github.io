@@ -89,27 +89,26 @@
   const mobileNav = document.getElementById('mobile-nav');
   if (!hamburger || !mobileNav) return;
 
-  hamburger.addEventListener('click', () => {
-    const isOpen = mobileNav.classList.toggle('open');
+  const setOpen = (isOpen) => {
+    mobileNav.classList.toggle('open', isOpen);
     hamburger.setAttribute('aria-expanded', String(isOpen));
+    hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     mobileNav.setAttribute('aria-hidden', String(!isOpen));
-  });
-
-  // Close on mobile nav link click
+  };
+  hamburger.addEventListener('click', () => setOpen(!mobileNav.classList.contains('open')));
   mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileNav.setAttribute('aria-hidden', 'true');
-    });
+    link.addEventListener('click', () => setOpen(false));
   });
 
-  // Close on outside click
   document.addEventListener('click', (e) => {
     if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
-      mobileNav.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileNav.setAttribute('aria-hidden', 'true');
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
+      setOpen(false);
+      hamburger.focus();
     }
   });
 })();
@@ -144,14 +143,16 @@
    PROJECT CARDS + DETAIL OVERLAY
 ═══════════════════════════════════════════════════════════ */
 const projectGrid        = document.querySelector('[data-project-grid]');
+const moreProjectsGrid  = document.getElementById('more-projects-grid');
 const projectDetailShell = document.querySelector('[data-project-detail-shell]');
 
-if (projectGrid && projectDetailShell) {
+if (projectGrid && moreProjectsGrid && projectDetailShell) {
   const projectDetailClose    = projectDetailShell.querySelector('[data-project-detail-close]');
   const projectDetailBackdrop = projectDetailShell.querySelector('[data-project-detail-backdrop]');
   const projectDetailEyebrow  = projectDetailShell.querySelector('[data-project-detail-eyebrow]');
   const projectDetailTitle    = projectDetailShell.querySelector('[data-project-detail-title]');
   const projectDetailSummary  = projectDetailShell.querySelector('[data-project-detail-summary]');
+  const projectCaseStudy = projectDetailShell.querySelector('[data-project-case-study]');
   const projectDetailLinks    = projectDetailShell.querySelector('[data-project-detail-links]');
   const projectDetailGallery  = projectDetailShell.querySelector('[data-project-detail-gallery]');
   const projectDetailPanel    = projectDetailShell.querySelector('.project-detail-panel');
@@ -164,7 +165,6 @@ if (projectGrid && projectDetailShell) {
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
 
-  const pluralize = (n, s, p = `${s}s`) => `${n} ${n === 1 ? s : p}`;
   const makeLink  = (label, href, icon = 'open-outline') => ({ label, href, icon });
   const makeImg   = (title, src, description, pageHref, pageLabel = 'Open page') => ({
     title, src, alt: title, description,
@@ -180,15 +180,112 @@ if (projectGrid && projectDetailShell) {
   /* ── PROJECT CATALOG ──────────────────────────────────── */
   const projectCatalog = [
     {
+      slug: 'vets-it-guide',
+      problem: 'Veterans exploring IT need a way to compare roles and see which skills and certifications lead to them.',
+      outcome: 'The site offers role-based learning paths and was accepted into the VA Innovation Repository.',
+      title: 'VetsITGuide',
+      filter: 'vetsitguide',
+      category: 'web',
+      kicker: 'Founder & President',
+      summary: 'A free AI-assisted platform helping U.S. military veterans transition into IT and cybersecurity careers through guided learning paths, role explanations, certification guidance, and job-search support. Built with Python, Django, JavaScript, and the Google Gemini API. Accepted into the U.S. Department of Veterans Affairs Innovation Repository.',
+      accent: '#2b6aff',
+      cardSummary: 'Career paths for veterans moving into IT or cybersecurity.',
+      contribution: 'I founded and built it. The VA Innovation Repository accepted the project.',
+      decision: 'I organized the education section by job role. Someone can start with a role like network engineer and see the skills and certifications that lead to it.',
+      cover: './assets/images/vetsitguide-career-paths.webp',
+      coverAlt: 'VetsITGuide career paths for cybersecurity, web development, and other IT roles.',
+      featured: true,
+      hideSource: true,
+      links: [
+        makeLink('Live site', 'https://www.vetsitguide.com/'),
+        makeLink('GitHub', 'https://github.com/tanujranjith/vets2tech', 'logo-github')
+      ],
+      gallery: [
+        makeImg('Home Page', './assets/images/VetsITGuide_Home.png', 'Landing screen for the veteran transition platform.', 'https://www.vetsitguide.com/', 'Visit live site'),
+        makeImg('Sign Up', './assets/images/VetsITGuide_Signup.png', 'Account creation and onboarding flow.', 'https://www.vetsitguide.com/', 'Visit live site'),
+        makeImg('Vision & Mission', './assets/images/VetsITGuide_VisionAndMission.png', 'Mission and vision messaging.', 'https://www.vetsitguide.com/', 'Visit live site'),
+        makeImg('Employment Page', './assets/images/VetsITGuide_Employement.png', 'Career and employment guidance.', 'https://www.vetsitguide.com/employment/', 'Open employment page'),
+        makeImg('Education Page', './assets/images/VetsITGuide_Education1.png', 'Education overview and learning pathways.', 'https://www.vetsitguide.com/', 'Visit live site'),
+        makeImg('Education Details', './assets/images/VetsITGuide_Education2.png', 'Expanded education content.', 'https://www.vetsitguide.com/education/', 'Open education page'),
+        makeImg('Find a Job', './assets/images/VetsITGuide_FindAJob.png', 'Job search and support flow.', 'https://www.vetsitguide.com/jobfind/', 'Open job page')
+      ]
+    },
+    {
+      slug: 'sutra',
+      problem: 'Schoolwork is split across notes, assignment trackers, calendars, and exam prep tools.',
+      outcome: 'Students can plan, study, and take notes in one browser workspace, including offline.',
+      title: 'Sutra',
+      filter: 'sutra',
+      category: 'web',
+      kicker: 'Browser workspace',
+      summary: 'Sutra brings notes, assignments, calendar planning, AP exam prep, spaced-repetition review, and college applications into one student workspace. It runs in the browser and saves work on the device by default. Google Drive sync and AI features are optional.',
+      accent: '#c8a857',
+      cardSummary: 'A student workspace for notes, homework, AP exam prep, and college applications.',
+      contribution: 'I built it to work offline and save your work on your device, with no account required.',
+      decision: 'I made the browser the primary workspace so students can take notes and plan offline. They can move their work with a backup file or opt into Google Drive sync.',
+      cover: './assets/images/sutra-today-preview.webp',
+      coverAlt: 'Sutra Today dashboard with assignments, tasks, and a calendar.',
+      brandMark: true,
+      featured: true,
+      links: [
+        makeLink('Live demo', 'https://tanujranjith.github.io/Sutra/HomePage.html')
+      ],
+      gallery: [
+        makeImg('Today Dashboard', './assets/images/Sutra_today.png', 'Daily overview of tasks, classes, and focus for the day.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Homework & Assignments', './assets/images/Sutra_homework.png', 'Track assignments and coursework across classes.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Notes Editor', './assets/images/Sutra_notes-editor.png', 'Rich note-taking with canvas-style pages.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Weekly Timeline', './assets/images/Sutra_timeline-weekly.png', 'Week-at-a-glance planning view.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Daily Timeline', './assets/images/Sutra_timeline-daily.png', 'Hour-by-hour daily schedule.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Deadline Radar', './assets/images/Sutra_deadline-radar.png', 'Upcoming deadlines surfaced at a glance.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Testing Hub', './assets/images/Sutra_testing-hub.png', 'Study tools and practice for tests.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Testing Hub Review', './assets/images/Sutra_testing-hub-review.png', 'Review and feedback on practice sessions.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Sutra Assistant', './assets/images/Sutra_assistant.png', 'AI assistant for organizing coursework and generating study materials.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Themes & Customization', './assets/images/Sutra_themes-customization.png', 'Personalize the workspace appearance.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
+        makeImg('Mobile View', './assets/images/Sutra_mobile-today.png', 'The Today view on mobile.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo')
+      ]
+    },
+    {
+      slug: 'sutra-island',
+      problem: 'Media controls, timers, and system information are scattered across Windows.',
+      outcome: 'One always-on-top widget brings those controls together with screenshot tools and on-device dictation.',
+      title: 'Sutra Island',
+      filter: 'sutra island dynamic island for windows',
+      category: 'tools',
+      kicker: 'Windows desktop companion',
+      summary: 'Sutra Island is an always-on-top Windows widget for playback, timers, and live system stats. Its command palette can launch apps and open Windows settings, and its screenshot tool can capture and annotate a region. Sutra Flow transcribes dictation on the device, and Sutra Assistant supports typed chat and optional screen help.',
+      accent: '#7b6cff',
+      cardSummary: 'An always-on-top Windows widget for media controls, timers, and system stats.',
+      contribution: 'I built it in C# and WPF, with on-device dictation, screenshot tools, and a searchable command palette.',
+      decision: 'I kept the current track, time, and battery in the compact view. Expanding it gives you playback controls and more system detail without opening a separate app.',
+      cover: './assets/images/sutra-island/compact-pill.png',
+      coverAlt: 'Sutra Island in compact mode showing the current track, memory, clock, and battery.',
+      brandMark: true,
+      featured: true,
+      links: [
+        makeLink('Project site', 'https://tanujranjith.github.io/Sutra-Island/site/'),
+        makeLink('GitHub', 'https://github.com/tanujranjith/Sutra-Island', 'logo-github')
+      ],
+      gallery: [
+        makeImg('Expanded Island', './assets/images/sutra-island/graphite-island.png', 'Now playing, playback controls, time, and system status in the expanded island.'),
+        makeImg('Settings and Live Preview', './assets/images/sutra-island/graphite-settings.png', 'Choose what appears in the island and preview the compact or expanded layout as you edit.'),
+        makeImg('Sutra Assistant', './assets/images/sutra-island/graphite-assistant.png', 'Assistant chat with model settings and optional screen context.'),
+        makeImg('Timers, Alarms, and Stopwatch', './assets/images/sutra-island/graphite-timer.png', 'Timer controls with named countdowns, presets, and custom durations.'),
+        makeImg('Command Palette', './assets/images/sutra-island/graphite-command-palette.png', 'Search Windows and island actions, including audio controls and the unit converter.')
+      ]
+    },
+    {
       slug: 'vehicle-perception-simulator',
+      problem: 'It can be hard to see how an autonomous vehicle combines different sensor views or why it makes a driving decision.',
+      outcome: 'The browser demo shows detections, lane overlays, and an AI decision log as scenarios play out.',
+      contribution: 'I built a JavaScript simulator with multiple camera views, depth-style overlays, and visualized sensor fusion.',
       title: 'Vehicle Perception Simulator',
       filter: 'vehicle perception simulator',
       category: 'ai-ml',
       kicker: 'Computer Vision · Simulation',
       summary: 'A browser-based autonomous driving simulator that models what a vehicle might see from multiple sensors. It includes multi-view camera feeds, LiDAR/depth-style overlays, object-detection boxes, lane detection, traffic lights, sensor fusion visuals, and an AI decision log. Built with JavaScript.',
       accent: '#0891b2',
-      cover: './assets/images/SD_sim_1.jpg',
-      featured: true,
+      cover: './assets/images/simulator-cover.webp',
+      coverAlt: 'Vehicle simulator showing the forward camera and lane overlays.',
       hideSource: true,
       links: [
         makeLink('Live demo', 'https://project-6fes9.vercel.app'),
@@ -211,82 +308,18 @@ if (projectGrid && projectDetailShell) {
       ]
     },
     {
-      slug: 'vets-it-guide',
-      title: 'VetsITGuide',
-      filter: 'vetsitguide',
-      category: 'web',
-      kicker: 'Founder & President',
-      summary: 'A free AI-assisted platform helping U.S. military veterans transition into IT and cybersecurity careers through guided learning paths, role explanations, certification guidance, and job-search support. Built with Python, Django, JavaScript, and the Google Gemini API. Accepted into the U.S. Department of Veterans Affairs Innovation Repository.',
-      accent: '#2b6aff',
-      cover: './assets/images/VetsITGuide_Home.png',
-      hideSource: true,
-      links: [
-        makeLink('Live site', 'https://www.vetsitguide.com/'),
-        makeLink('GitHub', 'https://github.com/tanujranjith/vets2tech', 'logo-github')
-      ],
-      gallery: [
-        makeImg('Home Page', './assets/images/VetsITGuide_Home.png', 'Landing screen for the veteran transition platform.', 'https://www.vetsitguide.com/', 'Visit live site'),
-        makeImg('Sign Up', './assets/images/VetsITGuide_Signup.png', 'Account creation and onboarding flow.', 'https://www.vetsitguide.com/', 'Visit live site'),
-        makeImg('Vision & Mission', './assets/images/VetsITGuide_VisionAndMission.png', 'Mission and vision messaging.', 'https://www.vetsitguide.com/', 'Visit live site'),
-        makeImg('Employment Page', './assets/images/VetsITGuide_Employement.png', 'Career and employment guidance.', 'https://www.vetsitguide.com/employment/', 'Open employment page'),
-        makeImg('Education Page', './assets/images/VetsITGuide_Education1.png', 'Education overview and learning pathways.', 'https://www.vetsitguide.com/', 'Visit live site'),
-        makeImg('Education Details', './assets/images/VetsITGuide_Education2.png', 'Expanded education content.', 'https://www.vetsitguide.com/education/', 'Open education page'),
-        makeImg('Find a Job', './assets/images/VetsITGuide_FindAJob.png', 'Job search and support flow.', 'https://www.vetsitguide.com/jobfind/', 'Open job page')
-      ]
-    },
-    {
-      slug: 'sutra',
-      title: 'Sutra',
-      filter: 'sutra',
-      category: 'web',
-      kicker: 'Browser workspace',
-      summary: 'A local-first productivity workspace for students. Sutra brings together notes, planning, focus tools, calendar-style organization, split-screen editing, exports, and a privacy-first browser workspace. I\'m building it around the idea that students should own their workflow and their data.',
-      accent: '#c8a857',
-      cover: './assets/images/Sutra_today.png',
-      links: [
-        makeLink('Live demo', 'https://tanujranjith.github.io/Sutra/HomePage.html')
-      ],
-      gallery: [
-        makeImg('Today Dashboard', './assets/images/Sutra_today.png', 'Daily overview of tasks, classes, and focus for the day.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Homework & Assignments', './assets/images/Sutra_homework.png', 'Track assignments and coursework across classes.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Notes Editor', './assets/images/Sutra_notes-editor.png', 'Rich note-taking with canvas-style pages.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Weekly Timeline', './assets/images/Sutra_timeline-weekly.png', 'Week-at-a-glance planning view.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Daily Timeline', './assets/images/Sutra_timeline-daily.png', 'Hour-by-hour daily schedule.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Deadline Radar', './assets/images/Sutra_deadline-radar.png', 'Upcoming deadlines surfaced at a glance.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Testing Hub', './assets/images/Sutra_testing-hub.png', 'Study tools and practice for tests.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Testing Hub Review', './assets/images/Sutra_testing-hub-review.png', 'Review and feedback on practice sessions.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Sutra Assistant', './assets/images/Sutra_assistant.png', 'AI assistant for organizing coursework and generating study materials.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Themes & Customization', './assets/images/Sutra_themes-customization.png', 'Personalize the workspace appearance.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo'),
-        makeImg('Mobile View', './assets/images/Sutra_mobile-today.png', 'The Today view on mobile.', 'https://tanujranjith.github.io/Sutra/HomePage.html', 'Open live demo')
-      ]
-    },
-    {
-      slug: 'dynamic-island-windows',
-      title: 'Dynamic Island for Windows',
-      filter: 'dynamic island for windows',
-      category: 'tools',
-      kicker: 'Desktop widget',
-      summary: 'A lightweight Apple Dynamic Island-inspired desktop widget for Windows, built in Python with Tkinter. Shows media info, playback controls, time/date/battery, theme-aware visuals, and compact-to-expanded UI behavior.',
-      accent: '#7b6cff',
-      cover: './assets/images/DynamicIsland_OpenClose.gif',
-      links: [makeLink('GitHub', 'https://github.com/tanujranjith/Dynamic-Island-Python', 'logo-github')],
-      gallery: [
-        makeImg('Expanded State', './assets/images/DynamicIsland_Expanded.png', 'Expanded view showing media info, playback controls, and live details.', 'https://github.com/tanujranjith/Dynamic-Island-Python', 'Open GitHub'),
-        makeImg('Compact State', './assets/images/DynamicIsland_Compact.png', 'Compact pill showing time, date, and battery at a glance.', 'https://github.com/tanujranjith/Dynamic-Island-Python', 'Open GitHub'),
-        makeImg('Collapsing', './assets/images/DynamicIsland_Collapsing.png', 'Mid-animation as the widget transitions between compact and expanded.', 'https://github.com/tanujranjith/Dynamic-Island-Python', 'Open GitHub'),
-        makeImg('Open / Close Animation', './assets/images/DynamicIsland_OpenClose.gif', 'The expand-and-collapse interaction in motion.', 'https://github.com/tanujranjith/Dynamic-Island-Python', 'Open GitHub'),
-        makeImg('Live Demo', './assets/images/DynamicIsland_Demo.gif', 'Full widget demo with media playback and live system info.', 'https://github.com/tanujranjith/Dynamic-Island-Python', 'Open GitHub')
-      ]
-    },
-    {
       slug: 'pong-ai',
+      problem: 'A game-playing agent is easier to understand when you can observe training and play against it.',
+      outcome: 'The demo shows both agent training and a match against the AI opponent.',
+      contribution: 'I built the Python game and its training and observation modes.',
       title: 'Pong AI',
       filter: 'pong ai',
       category: 'ai-ml',
       kicker: 'AI demo',
       summary: 'An AI-vs-human Pong game built in Python featuring an AI-controlled opponent with trained game-playing behavior, real-time visual simulation, and a training/observation mode to watch the agent develop over time.',
       accent: '#22c1a2',
-      cover: './assets/images/Pong_AITraining.png',
+      cover: './assets/images/pong-gameplay-cover.webp',
+      coverAlt: 'Pong gameplay against the AI opponent.',
       links: [
         makeLink('Watch demo', 'https://www.youtube.com/watch?v=UKmkkb-I8TY', 'play-circle-outline'),
         makeLink('GitHub', 'https://github.com/tanujranjith/AI-Pong-Player', 'logo-github')
@@ -298,6 +331,9 @@ if (projectGrid && projectDetailShell) {
     },
     {
       slug: 'endangered-animals',
+      problem: 'Endangered wildlife information can be difficult to scan across species and habitats.',
+      outcome: 'The gallery lets visitors browse by region and explore individual species.',
+      contribution: 'I built the web gallery with habitat views and species spotlights.',
       title: 'Endangered Animals',
       filter: 'endangered animals',
       category: 'web',
@@ -305,7 +341,10 @@ if (projectGrid && projectDetailShell) {
       summary: 'A visual awareness project built around endangered wildlife, habitat views, and species highlights.',
       accent: '#66a86c',
       cover: './assets/images/animalendagerment1.png',
-      links: [makeLink('GitHub', 'https://github.com/tanujranjith/Drexel-CCI-summer-camp-project', 'logo-github')],
+      links: [
+        makeLink('Open project', 'https://endangered-animals-theta.vercel.app/'),
+        makeLink('GitHub', 'https://github.com/tanujranjith/Drexel-CCI-summer-camp-project', 'logo-github')
+      ],
       gallery: [
         makeImg('Home Page',       './assets/images/animalendagerment1.png', 'Landing screen and summary view.'),
         makeImg('Continental View','./assets/images/animalendagerment2.png', 'Regional overview.'),
@@ -315,6 +354,9 @@ if (projectGrid && projectDetailShell) {
     },
     {
       slug: 'ivoted',
+      problem: 'Civic engagement information needs to make campaign materials and voting steps easy to find.',
+      outcome: 'The site brings campaign highlights, organization information, and voting guidance together.',
+      contribution: 'I built the civic site pages and voting flow views.',
       title: 'iVoted',
       filter: 'ivoted',
       category: 'web',
@@ -366,27 +408,23 @@ if (projectGrid && projectDetailShell) {
 
     return `<li data-project-card data-category="${escapeHtml(project.category || 'web')}"${project.featured ? ' data-featured' : ''}>
       <article class="project-card${project.featured ? ' project-card--featured' : ''}" style="--project-accent:${project.accent};"
-               data-project-open="${escapeHtml(project.slug)}"
-               role="button" tabindex="0"
-               aria-label="Open ${escapeHtml(project.title)} details">
+               data-project-open="${escapeHtml(project.slug)}">
         <div class="project-card-media">
-          ${project.featured ? '<span class="project-card-featured-label">Featured case study</span>' : ''}
-          <img src="${encodeURI(project.cover)}" alt="${escapeHtml(project.title)} preview"
+          ${project.slug === 'sutra-island' ? '<img class="sutra-island-logo" src="./assets/images/sutra-logo.png" alt="" loading="lazy" data-no-zoom>' : ''}
+          <img class="project-card-cover" src="${encodeURI(project.cover)}" alt="${escapeHtml(project.coverAlt ?? `${project.title} preview`)}"
                loading="lazy" data-no-zoom>
-          <span class="project-card-badge"
-                aria-label="${escapeHtml(pluralize(project.gallery.length, 'visual'))}">
-            ${escapeHtml(String(project.gallery.length))}
-          </span>
+          ${project.brandMark && project.slug !== 'sutra-island' ? '<img class="project-card-brand-mark" src="./assets/images/sutra-logo.png" alt="" loading="lazy" data-no-zoom>' : ''}
         </div>
         <div class="project-card-body">
           <div class="project-card-header">
-            <h4 class="project-card-title">${escapeHtml(project.title)}</h4>
-            <p class="project-card-summary">${escapeHtml(project.summary)}</p>
+            <h3 class="project-card-title">${escapeHtml(project.title)}</h3>
+            <p class="project-card-summary">${escapeHtml(project.cardSummary ?? project.summary)}</p>
+            ${project.featured && project.contribution ? `<p class="project-card-contribution">${escapeHtml(project.contribution)}</p>` : ''}
           </div>
-          <div class="project-card-meta">
+          ${project.featured ? '' : `<div class="project-card-meta">
             <span class="project-card-kicker">${escapeHtml(project.kicker)}</span>
-          </div>
-          <div class="project-card-actions">
+          </div>`}
+        <div class="project-card-actions">
             ${pHref ? `<a class="project-card-action project-card-action--primary"
                           href="${pHref}" target="_blank" rel="noopener noreferrer"
                           aria-label="${escapeHtml(pLabel)} for ${escapeHtml(project.title)}">
@@ -409,209 +447,249 @@ if (projectGrid && projectDetailShell) {
     projectDetailEyebrow.textContent = project.kicker;
     projectDetailTitle.textContent   = project.title;
     projectDetailSummary.textContent = project.summary;
-    projectDetailLinks.innerHTML     = project.links.map(l => renderLink(l)).join('');
-    projectDetailGallery.innerHTML   = project.gallery.map(item => `
+    projectCaseStudy.innerHTML = [
+      ['Problem', project.problem],
+      ['My contribution', project.contribution],
+      ['Outcome', project.outcome],
+      ['Design choice', project.decision]
+    ].filter(([, copy]) => copy).map(([label, copy]) => `<div><dt>${label}</dt><dd>${escapeHtml(copy)}</dd></div>`).join('');
+    projectDetailLinks.innerHTML = project.links.map(link => renderLink(link)).join('');
+    const linkedPages = new Set(project.links.map(link => link.href));
+    projectDetailGallery.innerHTML = project.gallery.map(item => {
+      const pageLinks = item.links.filter(link => {
+        if (link.href === item.src || linkedPages.has(link.href)) return false;
+        linkedPages.add(link.href);
+        return true;
+      });
+      if (item.type === 'video') pageLinks.push(...item.links);
+      return `
       <article class="project-detail-card${item.type === 'video' ? ' project-detail-card--video' : ''}">
         <div class="project-detail-card-media">
           ${item.type === 'video'
             ? `<video class="project-detail-video" src="${encodeURI(item.src)}"
                       ${item.poster ? `poster="${encodeURI(item.poster)}"` : ''}
                       controls preload="metadata" playsinline data-no-zoom></video>`
-            : `<img src="${encodeURI(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" data-no-zoom>`}
+            : `<a class="project-screen-link" href="${encodeURI(item.src)}" target="_blank" rel="noopener noreferrer"
+                  aria-label="Open full-size image: ${escapeHtml(item.title)}">
+                  <img src="${encodeURI(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" data-no-zoom>
+                </a>`}
         </div>
         <div class="project-detail-card-body">
           <h4 class="project-detail-card-title">${escapeHtml(item.title)}</h4>
           <p class="project-detail-card-description">${escapeHtml(item.description)}</p>
-          <div class="project-detail-card-links">
-            ${item.links.map(l => renderLink(l, true)).join('')}
-          </div>
+          ${pageLinks.length ? `<div class="project-detail-card-links">${pageLinks.map(link => renderLink(link, true)).join('')}</div>` : ''}
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
   };
+
+  const sizeGalleryCards = (cards) => {
+    const styles = getComputedStyle(projectDetailGallery);
+    const row = parseFloat(styles.getPropertyValue('--gallery-row'));
+    const gap = parseFloat(styles.getPropertyValue('--gallery-gap'));
+    const spans = Array.from(cards, card => Math.ceil((card.getBoundingClientRect().height + gap) / row));
+
+    Array.from(cards).forEach((card, i) => {
+      card.style.setProperty('--gallery-span', spans[i]);
+    });
+  };
+  const galleryObserver = typeof ResizeObserver === 'function'
+    ? new ResizeObserver(entries => sizeGalleryCards(entries.map(entry => entry.target)))
+    : null;
 
   const openDetail = (slug, trigger) => {
     const project = catalogMap.get(slug);
-    if (!project) return;
-    lastTrigger       = trigger || null;
-    prevBodyOverflow  = document.body.style.overflow;
+    if (!project || projectDetailShell.open) return;
+    lastTrigger = trigger;
+    prevBodyOverflow = document.body.style.overflow;
     renderDetail(project);
-    projectDetailShell.classList.add('active');
-    projectDetailShell.setAttribute('aria-hidden', 'false');
+    projectDetailShell.showModal();
+    projectDetailPanel.scrollTop = 0;
     document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => projectDetailClose?.focus());
+    if (galleryObserver) {
+      const cards = projectDetailGallery.children;
+      sizeGalleryCards(cards);
+      projectDetailGallery.classList.add('is-masonry');
+      Array.from(cards).forEach(card => galleryObserver.observe(card, { box: 'border-box' }));
+    }
   };
 
   const closeDetail = () => {
-    if (!projectDetailShell.classList.contains('active')) return;
-    projectDetailShell.classList.remove('active');
-    projectDetailShell.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = prevBodyOverflow;
-    lastTrigger?.focus();
-    lastTrigger = null;
+    if (projectDetailShell.open) projectDetailShell.close();
   };
 
-  // Render cards
-  projectGrid.innerHTML = projectCatalog.map(renderCard).join('');
+  projectGrid.innerHTML = projectCatalog.filter(project => project.featured).map(renderCard).join('');
+  moreProjectsGrid.innerHTML = projectCatalog.filter(project => !project.featured).map(renderCard).join('');
 
-  // Event delegation: open detail
-  projectGrid.addEventListener('click', (e) => {
+  projectGrid.closest('section').addEventListener('click', (e) => {
     if (e.target.closest('a')) return;
-    const trigger = e.target.closest('[data-project-open]');
-    if (trigger) openDetail(trigger.dataset.projectOpen, trigger);
-  });
-  projectGrid.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const trigger = e.target.closest('[data-project-open]');
-    if (!trigger || trigger.tagName === 'BUTTON') return;
-    e.preventDefault();
-    openDetail(trigger.dataset.projectOpen, trigger);
+    const card = e.target.closest('.project-card');
+    const details = card?.querySelector('button[data-project-open]');
+    if (details) openDetail(details.dataset.projectOpen, details);
   });
 
   projectDetailClose?.addEventListener('click', closeDetail);
   projectDetailBackdrop?.addEventListener('click', closeDetail);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDetail();
+  projectDetailShell.addEventListener('close', () => {
+    galleryObserver?.disconnect();
+    projectDetailGallery.classList.remove('is-masonry');
+    document.body.style.overflow = prevBodyOverflow;
+    lastTrigger?.focus({ preventScroll: true });
+    lastTrigger = null;
+  });
+  projectDetailShell.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const controls = projectDetailPanel.querySelectorAll('button:not([disabled]), a[href], video[controls]');
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    const boundary = e.shiftKey ? first : last;
+    if (document.activeElement !== boundary) return;
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
   });
 
   window.closeProjectDetail = closeDetail;
 }
 
-
-/* ═══════════════════════════════════════════════════════════
-   ROBOTICS HORIZONTAL SCROLL (driven by vertical scroll)
-═══════════════════════════════════════════════════════════ */
-(function initRoboticsScroll() {
+/* Robotics gallery controls and image enlargement. */
+(function initRoboticsGallery() {
   const section = document.getElementById('robotics');
-  const wrapper = section?.querySelector('.robotics-sticky-wrapper');
-  const sticky  = section?.querySelector('.robotics-sticky');
-  const track   = section?.querySelector('.robotics-track');
-  if (!section || !wrapper || !sticky || !track) return;
+  if (!section) return;
+  const track = section.querySelector('.robotics-track');
+  const photos = [...track.querySelectorAll('img')];
+  if (!photos.length) return;
+  const previous = section.querySelector('[data-gallery-step="-1"]');
+  const next = section.querySelector('[data-gallery-step="1"]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let opener;
 
-  const NAV_H = 60;
-  // Gallery is now a free horizontal-scroll strip at all widths, so the
-  // scroll-jack (sticky height + translateX) is disabled by treating every
-  // viewport like the mobile path: clears any injected height/transform.
-  const MOBILE = () => true;
-  let setupPending = false;
-
-  function setup() {
-    if (MOBILE()) {
-      wrapper.style.height = '';
-      return;
-    }
-    setupPending = false;
-    const stickyH = window.innerHeight - NAV_H;
-    const travel  = Math.max(0, track.scrollWidth - sticky.offsetWidth);
-    wrapper.style.height = (stickyH + travel) + 'px';
-  }
-
-  function update() {
-    if (MOBILE()) {
-      track.style.transform = '';
-      return;
-    }
-    const wrapRect = wrapper.getBoundingClientRect();
-    const travel   = wrapper.offsetHeight - (window.innerHeight - NAV_H);
-    if (travel <= 0) return;
-    const scrolled = -(wrapRect.top - NAV_H);
-    const progress = Math.max(0, Math.min(1, scrolled / travel));
-    const maxX     = -(track.scrollWidth - sticky.offsetWidth);
-    track.style.transform = `translateX(${(progress * maxX).toFixed(2)}px)`;
-  }
-
-  function scheduleSetup() {
-    if (setupPending) return;
-    setupPending = true;
-    requestAnimationFrame(() => {
-      setup();
-      update();
-    });
-  }
-
-  // Wait for images to load
-  const images = track.querySelectorAll('img');
-  let loadedCount = 0;
-  const checkAllLoaded = () => {
-    loadedCount++;
-    if (loadedCount === images.length) {
-      setup();
-      update();
-    }
+  const lightbox = document.createElement('dialog');
+  lightbox.className = 'img-lightbox';
+  lightbox.setAttribute('aria-label', 'Enlarged robotics photo');
+  lightbox.innerHTML = `
+    <button class="img-lightbox-close" type="button" aria-label="Close image" autofocus>×</button>
+    <img class="img-lightbox-img" alt="">
+    <div class="img-lightbox-controls gallery-arrows">
+      <button type="button" aria-label="Previous enlarged photo">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next enlarged photo">→</button>
+    </div>`;
+  document.body.append(lightbox);
+  const enlarged = lightbox.querySelector('img');
+  const close = lightbox.querySelector('.img-lightbox-close');
+  const [largePrevious, largeNext] = lightbox.querySelectorAll('.gallery-arrows button');
+  const largePosition = lightbox.querySelector('.gallery-arrows span');
+  let enlargedIndex = 0;
+  const showPhoto = (index) => {
+    enlargedIndex = Math.max(0, Math.min(photos.length - 1, index));
+    const photo = photos[enlargedIndex];
+    enlarged.src = photo.currentSrc || photo.src;
+    enlarged.alt = photo.alt;
+    largePosition.textContent = `${enlargedIndex + 1} / ${photos.length}`;
+    largePrevious.setAttribute('aria-disabled', String(enlargedIndex === 0));
+    largeNext.setAttribute('aria-disabled', String(enlargedIndex === photos.length - 1));
   };
+  const openPhoto = (photo) => {
+    opener = document.activeElement;
+    showPhoto(photos.indexOf(photo));
+    lightbox.showModal();
+  };
+  close.addEventListener('click', () => lightbox.close());
+  largePrevious.addEventListener('click', () => showPhoto(enlargedIndex - 1));
+  largeNext.addEventListener('click', () => showPhoto(enlargedIndex + 1));
+  lightbox.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    showPhoto(enlargedIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => {
+    enlarged.removeAttribute('src');
+    opener?.focus({ preventScroll: true });
+  });
 
-  if (images.length === 0) {
-    setup();
-    update();
-  } else {
-    images.forEach(img => {
-      if (img.complete) {
-        checkAllLoaded();
-      } else {
-        img.addEventListener('load', checkAllLoaded, { once: true });
-        img.addEventListener('error', checkAllLoaded, { once: true });
-      }
+  const slides = photos.map(photo => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'robotics-photo';
+    button.tabIndex = -1;
+    button.setAttribute('aria-label', `Enlarge ${photo.alt}`);
+    photo.replaceWith(button);
+    const caption = document.createElement('span');
+    caption.className = 'robotics-photo-caption';
+    caption.setAttribute('aria-hidden', 'true');
+    caption.textContent = photo.alt;
+    button.append(photo, caption);
+    button.addEventListener('click', () => {
+      if (!track.__wasDragging) openPhoto(photo);
     });
-  }
-
-  // Watch for size changes
-  const resizeObserver = new ResizeObserver(() => scheduleSetup());
-  resizeObserver.observe(track);
-
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', scheduleSetup, { passive: true });
+    return button;
+  });
+  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+  const update = () => {
+    const atStart = track.scrollLeft <= 1;
+    const atEnd = track.scrollLeft >= maxScroll() - 1;
+    const edge = track.getBoundingClientRect().left;
+    const firstVisible = slides.findIndex(slide => slide.getBoundingClientRect().right > edge + 1);
+    current = atStart ? 0 : atEnd ? photos.length - 1 : Math.max(0, firstVisible);
+    previous.setAttribute('aria-disabled', String(atStart));
+    next.setAttribute('aria-disabled', String(atEnd));
+  };
+  const move = (step) => {
+    const edge = track.getBoundingClientRect().left;
+    const scrolled = track.scrollLeft;
+    const limit = maxScroll();
+    const offsets = slides.map(slide => Math.min(limit, slide.getBoundingClientRect().left - edge + scrolled));
+    const left = step > 0
+      ? offsets.find(offset => offset > scrolled + 1)
+      : offsets.findLast(offset => offset < scrolled - 1);
+    if (left === undefined) return;
+    track.scrollTo({ left, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    if (reduceMotion.matches) update();
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('wheel', (event) => {
+    if (!event.cancelable || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
+    const distance = event.deltaY * scale;
+    const canScroll = distance > 0 ? track.scrollLeft < maxScroll() - 1 : track.scrollLeft > 1;
+    if (!canScroll) return;
+    event.preventDefault();
+    track.scrollLeft += distance;
+  }, { passive: false });
+  track.addEventListener('keydown', (event) => {
+    if (event.target !== track) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openPhoto(photos[current]);
+    }
+  });
+  let scrollTimer;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(update, 120);
+  }, { passive: true });
+  new ResizeObserver(update).observe(track);
+  update();
 })();
 
-
-/* ═══════════════════════════════════════════════════════════
-   ROBOTICS PHOTO ZOOM (click to open in a lightbox modal)
-═══════════════════════════════════════════════════════════ */
-(function initRoboticsLightbox() {
-  const imgs = document.querySelectorAll('.robotics-track img');
-  if (!imgs.length) return;
-
-  const overlay = document.createElement('div');
-  overlay.className = 'img-lightbox';
-  overlay.setAttribute('aria-hidden', 'true');
-  overlay.innerHTML =
-    '<button class="img-lightbox-close" type="button" aria-label="Close image">&times;</button>' +
-    '<img class="img-lightbox-img" alt="">';
-  document.body.appendChild(overlay);
-
-  const lbImg   = overlay.querySelector('.img-lightbox-img');
-  const lbClose = overlay.querySelector('.img-lightbox-close');
-  let prevOverflow = '';
-
-  const open = (src, alt) => {
-    lbImg.src = src;
-    lbImg.alt = alt || '';
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
-    prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-  };
-  const close = () => {
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = prevOverflow;
-    lbImg.src = '';
-  };
-
-  // Click backdrop or close button closes; clicking the image itself does not.
-  overlay.addEventListener('click', (e) => {
-    if (e.target !== lbImg) close();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) close();
-  });
-
-  imgs.forEach(img => {
-    img.addEventListener('click', () => {
-      const track = img.closest('.robotics-track');
-      if (track && track.__wasDragging) return;   // ignore the click that ends a drag
-      open(img.currentSrc || img.src, img.alt);
-    });
-  });
-})();
+const resumePreview = document.querySelector('[data-resume-src]');
+resumePreview?.closest('details').addEventListener('toggle', (event) => {
+  if (!event.currentTarget.open || resumePreview.childElementCount) return;
+  const pdf = document.createElement('iframe');
+  pdf.className = 'resume-doc';
+  pdf.title = 'Résumé PDF preview';
+  pdf.src = resumePreview.dataset.resumeSrc;
+  resumePreview.append(pdf);
+});
 
 
 /* ═══════════════════════════════════════════════════════════
@@ -703,36 +781,6 @@ if (projectGrid && projectDetailShell) {
 
 
 /* ═══════════════════════════════════════════════════════════
-   GALLERY: vertical wheel over the strip scrolls it horizontally.
-   At either end (or off the strip) the page scrolls normally.
-═══════════════════════════════════════════════════════════ */
-(function initRoboticsWheelScroll() {
-  const track = document.querySelector('.robotics-track');
-  if (!track) return;
-
-  track.addEventListener('wheel', (e) => {
-    // Respect real horizontal gestures (trackpad) — don't fight them.
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    if (maxScroll <= 0) return;               // nothing to scroll sideways
-
-    const atStart = track.scrollLeft <= 0;
-    const atEnd   = track.scrollLeft >= maxScroll - 1;
-
-    // Let the page take over once the strip hits an edge and the user
-    // keeps scrolling past it — so the gallery never traps the page.
-    if ((atStart && e.deltaY < 0) || (atEnd && e.deltaY > 0)) return;
-
-    e.preventDefault();
-    track.scrollLeft += e.deltaY;
-  }, { passive: false });
-})();
-
-
-
-
-/* ═══════════════════════════════════════════════════════════
    NAV BACKGROUND on scroll
 ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -753,7 +801,7 @@ if (projectGrid && projectDetailShell) {
 ═══════════════════════════════════════════════════════════ */
 (function initProjectTabs() {
   const tabs = document.querySelectorAll('.exp-tab');
-  const grid = document.querySelector('[data-project-grid]');
+  const grid = document.getElementById('work');
   if (!tabs.length || !grid) return;
 
   function filterCards(tab) {
@@ -1070,24 +1118,9 @@ if (projectGrid && projectDetailShell) {
 /* ═══════════════════════════════════════════════════════════
    ENTRANCE ANIMATIONS
 ═══════════════════════════════════════════════════════════ */
-(function initEntranceAnimations() {
+(function initScrollReveals() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Split hero headline into per-line reveal spans
-  const hl = document.querySelector('.hero-headline');
-  if (hl) {
-    const parts = hl.innerHTML.split(/<br\s*\/?>/i);
-    hl.innerHTML = parts
-      .map((p, i) => {
-        const t = p.trim();
-        if (!t) return '';
-        return `<span class="hero-line-wrap"><span class="hero-line-inner" style="animation-delay:${(0.2 + i * 0.13).toFixed(2)}s">${t}</span></span>`;
-      })
-      .filter(Boolean)
-      .join('');
-  }
-
-  // Scroll-triggered fade-up via IntersectionObserver
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -1097,107 +1130,8 @@ if (projectGrid && projectDetailShell) {
   }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
 
   document.querySelectorAll('.section-header').forEach(el => {
+    if (el.closest('.projects-section') || el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add('anim-enter');
     io.observe(el);
   });
-
-  document.querySelectorAll('.role-card, .highlight-card').forEach((el, i) => {
-    el.style.transitionDelay = `${(i * 0.06).toFixed(2)}s`;
-    el.classList.add('anim-enter');
-    io.observe(el);
-  });
-})();
-
-/* --- CONCURRENT RANDOM ROUTED GRID PULSES ----------------- */
-(function initGridPathPulses() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const pulseLayer = document.querySelector('.grid-pulse-path');
-  const svg = pulseLayer;
-  const paths = [...(svg?.querySelectorAll('polyline') || [])];
-  if (!pulseLayer || !svg || !paths.length) return;
-
-  const GRID_SIZE = 84;
-  const DIRECTIONS = [
-    { x: 1, y: 0 }, { x: -1, y: 0 },
-    { x: 0, y: 1 }, { x: 0, y: -1 }
-  ];
-  const timers = new Map();
-  const animations = new Map();
-
-  function randomItem(items) {
-    return items[Math.floor(Math.random() * items.length)];
-  }
-
-  function buildRoute(columns, rows) {
-    let x = Math.floor(Math.random() * columns);
-    let y = Math.floor(Math.random() * rows);
-    let direction = randomItem(DIRECTIONS);
-    const points = [{ x: x * GRID_SIZE, y: y * GRID_SIZE }];
-    const turns = 4 + Math.floor(Math.random() * 5);
-
-    for (let i = 0; i < turns; i += 1) {
-      const candidates = DIRECTIONS.filter(next => {
-        const reversing = next.x === -direction.x && next.y === -direction.y;
-        const continuingStraight = next.x === direction.x && next.y === direction.y;
-        const nx = x + next.x;
-        const ny = y + next.y;
-        return !reversing && !continuingStraight && nx >= 0 && nx < columns && ny >= 0 && ny < rows;
-      });
-      if (!candidates.length) break;
-
-      direction = randomItem(candidates);
-      const maxSteps = direction.x
-        ? (direction.x > 0 ? columns - 1 - x : x)
-        : (direction.y > 0 ? rows - 1 - y : y);
-      const steps = 1 + Math.floor(Math.random() * Math.max(1, Math.min(4, maxSteps)));
-      x += direction.x * steps;
-      y += direction.y * steps;
-      points.push({ x: x * GRID_SIZE, y: y * GRID_SIZE });
-    }
-
-    return points;
-  }
-
-  function schedulePulse(path, initialDelay = false) {
-    window.clearTimeout(timers.get(path));
-    const delay = initialDelay
-      ? Math.random() * 2600
-      : 700 + Math.random() * 2200;
-    timers.set(path, window.setTimeout(() => playPulse(path), delay));
-  }
-
-  function playPulse(path) {
-    const rect = pulseLayer.getBoundingClientRect();
-    const columns = Math.max(2, Math.floor(rect.width / GRID_SIZE) + 1);
-    const rows = Math.max(2, Math.floor(rect.height / GRID_SIZE) + 1);
-    const points = buildRoute(columns, rows);
-    path.setAttribute('points', points.map(point => `${point.x},${point.y}`).join(' '));
-
-    const length = path.getTotalLength();
-    const litSegment = Math.min(150, Math.max(72, length * 0.16));
-    path.style.strokeDasharray = `${litSegment} ${length + litSegment}`;
-    path.style.strokeDashoffset = `${litSegment}`;
-    path.style.opacity = '1';
-
-    animations.get(path)?.cancel();
-    const animation = path.animate(
-      [
-        { strokeDashoffset: `${litSegment}`, opacity: 0 },
-        { opacity: 1, offset: 0.12 },
-        { opacity: 1, offset: 0.84 },
-        { strokeDashoffset: `${-length}`, opacity: 0 }
-      ],
-      {
-        duration: Math.min(5600, Math.max(2600, length * (1.9 + Math.random() * 0.8))),
-        easing: 'linear',
-        fill: 'forwards'
-      }
-    );
-    animations.set(path, animation);
-    animation.finished.then(() => schedulePulse(path)).catch(() => {});
-  }
-
-  window.addEventListener('resize', () => paths.forEach(path => schedulePulse(path)), { passive: true });
-  paths.forEach(path => schedulePulse(path, true));
 })();
