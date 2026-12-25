@@ -641,7 +641,13 @@ section {
   .more-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 900px) {
-  .more-projects-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Eight half-columns preserve the original four-card widths while
+     allowing any incomplete final row to be centered without stretching. */
+  .more-projects-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .more-projects-grid > li { grid-column: span 2; }
+  .more-projects-grid > li:nth-child(4n + 1 of :not([data-hidden])):nth-last-child(1 of :not([data-hidden])) { grid-column: 4 / span 2; }
+  .more-projects-grid > li:nth-child(4n + 1 of :not([data-hidden])):nth-last-child(2 of :not([data-hidden])) { grid-column: 3 / span 2; }
+  .more-projects-grid > li:nth-child(4n + 1 of :not([data-hidden])):nth-last-child(3 of :not([data-hidden])) { grid-column: 2 / span 2; }
   .more-projects-grid .project-card-body { padding: 12px; gap: 8px; }
   .more-projects-grid .project-card-actions { gap: 5px; }
   .more-projects-grid .project-card-action { padding: 5px 7px; }
@@ -661,6 +667,8 @@ section {
   height: 100%;
   box-shadow: var(--shadow-card);
 }
+/* This invitation has one real link, not an open-detail card surface. */
+.project-card--github { cursor: default; }
 .project-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-hover);

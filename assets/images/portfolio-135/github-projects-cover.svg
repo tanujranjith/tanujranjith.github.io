@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Decorative repository and code graphic">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111820"/><stop offset="1" stop-color="#23313a"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#91a5b5" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <rect x="72" y="64" width="816" height="412" rx="12" fill="#111820" stroke="#53616d" stroke-width="2"/>
+  <path d="M72 136H888" stroke="#53616d" stroke-width="2"/>
+  <circle cx="114" cy="100" r="6" fill="#4ac26b"/>
+  <text x="138" y="111" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="28" font-weight="700" letter-spacing="1">GitHub</text>
+  <g stroke="#4ac26b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M157 206V391 M157 267C157 244 178 233 200 233H235 M157 333C157 310 178 298 200 298H235 M157 393H235"/>
+    <circle cx="157" cy="206" r="8" fill="#111820"/><circle cx="157" cy="393" r="8" fill="#111820"/>
+  </g>
+  <g fill="#1b242d" stroke="#53616d" stroke-width="2"><rect x="235" y="174" width="594" height="90" rx="8"/><rect x="235" y="284" width="594" height="90" rx="8"/><rect x="235" y="394" width="594" height="46" rx="8"/></g>
+  <g fill="none" stroke="#9caebc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M277 196H307V245H277Z M286 205V236 M277 235H307"/><path d="M277 306H307V355H277Z M286 315V346 M277 345H307"/><path d="M278 417H306"/></g>
+  <g fill="#d9e2ea"><rect x="334" y="195" width="234" height="11" rx="3"/><rect x="334" y="305" width="191" height="11" rx="3"/><rect x="334" y="411" width="171" height="11" rx="3"/></g>
+  <g fill="#687b8b"><rect x="334" y="217" width="312" height="8" rx="3"/><rect x="334" y="327" width="272" height="8" rx="3"/></g>
+  <g fill="none" stroke="#4ac26b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M742 205L758 220L781 195"/><path d="M742 315L758 330L781 305"/><path d="M757 417H780M771 408L780 417L771 426"/></g>
+</svg>

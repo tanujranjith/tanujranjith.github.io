@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Tanuj Stack visual identity</title>
+  <desc id="desc">A merlot and coral branded graphic representing a searchable library of agent skills for design, review and release workflows. This is a title graphic, not a screenshot.</desc>
+  <defs>
+    <linearGradient id="merlot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a111c"/><stop offset="0.73" stop-color="#200c16"/><stop offset="1" stop-color="#1b2846"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 H 0 V 30" fill="none" stroke="#6d4b5b" stroke-width="1" opacity=".18"/></pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#merlot)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <rect x="54" y="48" width="852" height="444" rx="12" fill="#200c16" stroke="#6d4b5b" stroke-width="2"/>
+  <path d="M54 112 H906" stroke="#4f3442" stroke-width="2"/>
+  <circle cx="86" cy="80" r="6" fill="#ff7f89"/>
+  <text x="106" y="88" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing=".6" fill="#edf3fa">TANUJ STACK</text>
+  <text x="874" y="86" text-anchor="end" font-family="monospace" font-size="17" letter-spacing="1.5" fill="#c4d3e6">SKILL INDEX</text>
+  <text x="94" y="205" font-family="Georgia, serif" font-size="61" font-weight="700" fill="#edf3fa">Skills for building</text>
+  <text x="94" y="272" font-family="Georgia, serif" font-size="61" font-weight="700" fill="#edf3fa">with agents.</text>
+  <text x="96" y="323" font-family="Arial, sans-serif" font-size="26" fill="#c4d3e6">Design · Review · Release</text>
+  <path d="M96 358 H864" stroke="#4f3442" stroke-width="2"/>
+  <g font-family="monospace" font-size="20" fill="#edf3fa">
+    <rect x="96" y="388" width="238" height="48" rx="5" fill="#2a111c" stroke="#6d4b5b"/><text x="115" y="419">01  DESIGN</text>
+    <rect x="360" y="388" width="238" height="48" rx="5" fill="#2a111c" stroke="#6d4b5b"/><text x="379" y="419">02  REVIEW</text>
+    <rect x="624" y="388" width="240" height="48" rx="5" fill="#2a111c" stroke="#ff7f89"/><text x="643" y="419" fill="#ff7f89">03  RELEASE</text>
+  </g>
+</svg>

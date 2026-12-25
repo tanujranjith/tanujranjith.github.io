@@ -374,6 +374,51 @@ if (projectGrid && moreProjectsGrid && projectDetailShell) {
         makeImg('Voting Flow 2',       './assets/images/iVoted_Voting2.png', 'Voting interface variation.', 'https://ivoted.us/', 'Visit live site'),
         makeImg('Voting Flow 3',       './assets/images/iVoted_Voting3.png', 'Voting interface variation.', 'https://ivoted.us/', 'Visit live site')
       ]
+    },
+    {
+      slug: 'game-room',
+      problem: 'A collection of browser games needs a shared place to discover and launch different experiences.',
+      outcome: 'The public collection contains 18 browser games. Glimmerweald is a playable voxel sandbox with exploration, building, survival, and progression.',
+      contribution: 'I directed the collection’s design, development, and iteration using AI-assisted workflows, including the shared launcher and release verification.',
+      title: 'Game Room',
+      filter: 'game room glimmerweald browser games',
+      category: 'web',
+      kicker: 'Browser games · Graphics',
+      summary: 'An AI-assisted browser-game collection with a shared launcher for 18 games. The collection includes Glimmerweald, a voxel sandbox adventure with exploration, building, survival, and progression. The launcher provides game discovery and gameplay previews; games are playable on the public site.',
+      accent: '#367a78',
+      cardSummary: 'A playable collection of 18 browser games, including Glimmerweald.',
+      cover: './assets/images/portfolio-135/game-room-cover.webp',
+      coverAlt: 'Glimmerweald gameplay showing a blue voxel forest and glowing waystone.',
+      links: [
+        makeLink('Play Game Room', 'https://game-room-tanuj.vercel.app/'),
+        makeLink('Play Glimmerweald', 'https://game-room-tanuj.vercel.app/games/glimmerweald/')
+      ],
+      gallery: [
+        makeImg('Glimmerweald — Lumen Hollow', './assets/images/portfolio-135/game-room-cover.webp', 'A published Game Room gameplay preview showing a glowing waystone in the voxel wilderness.'),
+        makeImg('Glimmerweald — Rime Tundra', './assets/images/portfolio-135/glimmerweald-gameplay.webp', 'A published gameplay preview from the launcher, showing a snowy biome, hotbar, compass, and minimap.')
+      ]
+    },
+    {
+      slug: 'tanuj-stack',
+      problem: 'Reusable agent instructions and workflow references can be scattered across chats, repos, and local files.',
+      outcome: 'The public skill index makes workflows readable offline and provides selective installation guidance and downloads.',
+      contribution: 'I curated, adapted, and organized agent-workflow instructions and design references into a browsable, reusable skill library.',
+      title: 'Tanuj Stack',
+      filter: 'tanuj stack agent skills developer workflows',
+      category: 'tools',
+      kicker: 'Developer tooling · AI',
+      summary: 'A curated library of reusable agent skills for interface design, reviewing changes, and release workflows. Its searchable index includes source instructions, guides, and downloadable skill folders for agent tools, bringing original workflows and adapted references together. Skills can be inspected and installed selectively rather than loaded all at once.',
+      accent: '#ff7f89',
+      cardSummary: 'A reusable library of agent skills for design, review, and release workflows.',
+      cover: './assets/images/portfolio-135/tanuj-stack-cover.svg',
+      coverAlt: 'Tanuj Stack branded title graphic in merlot and coral, representing design, review, and release workflows.',
+      links: [
+        makeLink('Browse skill index', 'https://tanuj-stack.vercel.app/'),
+        makeLink('Setup instructions', 'https://tanuj-stack.vercel.app/setup.md')
+      ],
+      gallery: [
+        makeImg('Tanuj Stack', './assets/images/portfolio-135/tanuj-stack-cover.svg', 'A title graphic reflecting the public index’s merlot and coral visual identity; not a screenshot of the interface.')
+      ]
     }
   ];
 
@@ -519,7 +564,25 @@ if (projectGrid && moreProjectsGrid && projectDetailShell) {
   };
 
   projectGrid.innerHTML = projectCatalog.filter(project => project.featured).map(renderCard).join('');
-  moreProjectsGrid.innerHTML = projectCatalog.filter(project => !project.featured).map(renderCard).join('');
+  // A directory invitation, not a project or a detail-modal entry.
+  const githubPortfolioCard = `<li>
+    <article class="project-card project-card--github" style="--project-accent:#2da44e;">
+      <div class="project-card-media">
+        <img class="project-card-cover" src="./assets/images/portfolio-135/github-projects-cover.svg" alt="" loading="lazy" data-no-zoom>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-header">
+          <h3 class="project-card-title">More on GitHub</h3>
+          <p class="project-card-summary">Check out all my other projects on GitHub.</p>
+        </div>
+        <div class="project-card-meta"><span class="project-card-kicker">Browse repositories</span></div>
+        <div class="project-card-actions">
+          <a class="project-card-action project-card-action--primary" href="https://github.com/tanujranjith" target="_blank" rel="noopener noreferrer" aria-label="Explore Tanuj Ranjith’s other projects on GitHub">View GitHub</a>
+        </div>
+      </div>
+    </article>
+  </li>`;
+  moreProjectsGrid.innerHTML = projectCatalog.filter(project => !project.featured).map(renderCard).join('') + githubPortfolioCard;
 
   projectGrid.closest('section').addEventListener('click', (e) => {
     if (e.target.closest('a')) return;
